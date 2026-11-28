@@ -66,6 +66,7 @@
         "RATE_LIMIT_EDGE_ENABLED": "false",
         "EMAIL_REMINDER_DAYS_BEFORE": "1",
         "WAYFORPAY_MODE": "sandbox",
+        "WAYFORPAY_SANDBOX_ALLOWLIST": "ttt@gmail.com",
         "AI_TRANSLATION_ENABLED": "false",
         "DARK_PATTERN_AI_ENABLED": "false",
         "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",

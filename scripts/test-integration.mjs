@@ -248,7 +248,7 @@ try {
       await db.prepare(`INSERT INTO user_achievements(user_id,badge_key,issued_at,details_json) VALUES(?,'renewal_spotted',?,?)`).bind(migrationProbeUser, seededAt, JSON.stringify({ sourceId: migrationProbeScan })).run();
     }
     const sql = await readFile(join(migrationDir, migration), 'utf8');
-    if (migration === '0035_account_deletion_cascade.sql' || migration === '0037_password_challenge_cleanup.sql') await db.prepare(sql).run();
+    if (/^\s*CREATE\s+TRIGGER\b/im.test(sql)) await db.prepare(sql).run();
     else for (const statement of sql.split(';').map((item) => item.trim()).filter(Boolean)) await db.prepare(statement).run();
   }
   const eventColumns = await db.prepare(`PRAGMA table_info(events)`).all();

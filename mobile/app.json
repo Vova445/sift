@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Sift",
+    "slug": "sift-mobile",
+    "version": "0.1.0",
+    "icon": "./assets/sift-icon.png",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "statusBar": { "hidden": true, "barStyle": "dark-content", "backgroundColor": "#f7f8f4" },
+    "androidNavigationBar": { "visible": "sticky-immersive", "barStyle": "dark-content", "backgroundColor": "#f7f8f4" },
+    "ios": { "supportsTablet": true, "bundleIdentifier": "app.sift.mobile", "buildNumber": "1" },
+    "android": {
+      "package": "app.sift.mobile",
+      "versionCode": 1,
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "plugins": ["expo-secure-store", "expo-notifications"]
+  }
+}

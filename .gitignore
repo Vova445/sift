@@ -33,6 +33,7 @@ yarn-error.log*
 .env*
 .dev.vars
 .dev.vars.*
+!.env.example
 !.dev.vars.example
 
 # deployment and generated files
@@ -42,3 +43,10 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# Local Expo state and generated web exports
+/mobile/node_modules/
+/mobile/.expo/
+/mobile/dist/
+/mobile/android/app/debug.keystore
+/mobile_link/

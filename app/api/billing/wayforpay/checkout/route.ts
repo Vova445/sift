@@ -9,7 +9,10 @@ import { releaseProDiscountReward, reserveProDiscountReward } from '../../../../
 
 export async function GET() {
   const config = wayForPayConfig();
-  return Response.json({ testMode: config.mode === 'sandbox', available: Boolean(config.merchantAccount && config.secret) }, { headers: { 'Cache-Control': 'no-store' } });
+  const testMode = config.mode === 'sandbox';
+  const appUrl = canonicalAppUrl(config.appBaseUrl, testMode);
+  const available = Boolean(config.merchantAccount && config.secret && appUrl && merchantDomainMatches(config.domain, appUrl));
+  return Response.json({ testMode, available }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 export async function POST(req: Request) {
@@ -62,8 +65,8 @@ export async function POST(req: Request) {
 
     const productLabel = reservedRewardId ? 'Sift Pro — 50% off first payment' : details.label;
     const fields = { merchantAccount: config.merchantAccount, merchantDomainName: domain, orderReference, orderDate, amount, currency: 'UAH', productName: [productLabel], productCount: [1], productPrice: [amount] };
-    const form = { ...fields, merchantAuthType: 'SimpleSignature', merchantTransactionSecureType: 'AUTO', merchantSignature: purchaseSignature(fields), apiVersion: 1, language: 'EN', returnUrl: descriptor.returnUrl, serviceUrl: descriptor.serviceUrl, orderTimeout: 3600, alternativeAmount: amountUsd, alternativeCurrency: 'USD', clientAccountId: user.id, ...(plan === 'pro' ? { regularMode: 'monthly', regularBehavior: 'preset', regularAmount: details.uah, dateNext: wayForPayDate(addCalendarMonth(new Date())), regularOn: 1 } : {}) };
-    return Response.json({ action: 'https://secure.wayforpay.com/pay', fields: form, plan, price: { uah: amount, usd: amountUsd, originalUah: details.uah, discountPercent: reservedRewardId ? 50 : 0 }, rewardApplied: Boolean(reservedRewardId), testMode });
+    const form = { ...fields, merchantAuthType: 'SimpleSignature', merchantTransactionSecureType: 'AUTO', merchantSignature: purchaseSignature(fields), paymentSystems: 'card;googlePay;applePay', apiVersion: 1, language: 'EN', returnUrl: descriptor.returnUrl, serviceUrl: descriptor.serviceUrl, orderTimeout: 3600, alternativeAmount: amountUsd, alternativeCurrency: 'USD', clientAccountId: user.id, ...(plan === 'pro' ? { regularMode: 'monthly', regularBehavior: 'preset', regularAmount: details.uah, dateNext: wayForPayDate(addCalendarMonth(new Date())), regularOn: 1 } : {}) };
+    return Response.json({ action: 'https://secure.wayforpay.com/pay', fields: form, orderReference, plan, price: { uah: amount, usd: amountUsd, originalUah: details.uah, discountPercent: reservedRewardId ? 50 : 0 }, rewardApplied: Boolean(reservedRewardId), testMode });
   } catch (error) {
     if (reservedRewardId && orderReference) await releaseProDiscountReward(reservedRewardId, orderReference).catch(() => {});
     console.error('[wayforpay] checkout creation failed', error instanceof Error ? error.message : 'unknown error');

@@ -6,6 +6,8 @@ const enc=new TextEncoder();
 const digest=async(value:string)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(value)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 
 export async function deleteAccountData(user:{id:string;email:string}){
+  const storeSubscription=await env.DB.prepare(`SELECT store_name,expires_at FROM subscriptions WHERE user_id=? AND provider='revenuecat' AND plan='pro' AND store_auto_renew=1 AND status IN ('trialing','active','past_due') AND expires_at>? ORDER BY created_at DESC LIMIT 1`).bind(user.id,new Date().toISOString()).first<{store_name:string|null;expires_at:string}>();
+  if(storeSubscription)throw new Error(`Спершу скасуйте автопродовження Sift Pro у ${storeSubscription.store_name==='APP_STORE'?'Apple App Store':'Google Play'}, а потім повторіть видалення акаунта. Доступ залишиться до ${new Date(storeSubscription.expires_at).toLocaleDateString('uk-UA')}.`);
   const recurring=await env.DB.prepare(`SELECT id,recurring_order_reference,expires_at FROM subscriptions WHERE user_id=? AND plan='pro' AND status IN ('trialing','active','past_due','expired','canceled') AND recurring_order_reference IS NOT NULL AND cancel_at_period_end=0`).bind(user.id).all<{id:string;recurring_order_reference:string;expires_at:string}>();
   const pending=await env.DB.prepare(`SELECT order_reference FROM payment_orders WHERE user_id=? AND status='pending' AND expires_at>? LIMIT 1`).bind(user.id,new Date().toISOString()).first<{order_reference:string}>();
   if(pending)throw new Error('Є незавершений платіж. Дочекайтеся його завершення або закінчення строку дії та повторіть видалення.');

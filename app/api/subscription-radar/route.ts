@@ -1,7 +1,7 @@
 import {currentUser} from '../../../lib/auth';
 import {accessFor} from '../../../lib/db';
 import {guardFeature} from '../../../lib/entitlements';
-import {createSubscriptionRadarAddress,deleteSubscriptionRadarData,deleteSubscriptionRadarItem,setSubscriptionRadarEnabled,subscriptionRadarForUser} from '../../../lib/subscription-radar';
+import {createSubscriptionRadarAddress,deleteSubscriptionRadarData,deleteSubscriptionRadarItem,setSubscriptionRadarEnabled,subscriptionRadarForUser,updateSubscriptionRadarItem} from '../../../lib/subscription-radar';
 import {setEmailReminderPreferences} from '../../../lib/email-reminders';
 import {featureFlagEnabled} from '../../../lib/support-tools-db';
 
@@ -25,7 +25,7 @@ export async function GET(req:Request){
 export async function POST(req:Request){
   const auth=await authorize(req);if('response'in auth)return auth.response;
   if(!sameOrigin(req))return Response.json({error:'Запит має надійти з цього сайту.'},{status:403});
-  let body:{action?:unknown;enabled?:unknown};try{body=await req.json() as {action?:unknown;enabled?:unknown}}catch{return Response.json({error:'Некоректний запит.'},{status:400})}
+  let body:{action?:unknown;enabled?:unknown;id?:unknown;serviceName?:unknown;amountMinor?:unknown;currency?:unknown;nextChargeDate?:unknown};try{body=await req.json() as typeof body}catch{return Response.json({error:'Некоректний запит.'},{status:400})}
   if(body.action==='create'||body.action==='rotate'){
     const result=await createSubscriptionRadarAddress(auth.user.id,body.action==='rotate');
     if(!result)return Response.json({error:'Домен для пересилання ще не налаштований. Адміністратор має підключити домен у Cloudflare Email Routing.'},{status:503});
@@ -34,6 +34,12 @@ export async function POST(req:Request){
   if(body.action==='set_reminders'){
     if(typeof body.enabled!=='boolean')return Response.json({error:'Вкажіть стан нагадувань.'},{status:400});
     await setEmailReminderPreferences(auth.user.id,body.enabled);
+    return Response.json(await subscriptionRadarForUser(auth.user.id),{headers:{'Cache-Control':'private, no-store'}});
+  }
+  if(body.action==='edit_item'){
+    if(typeof body.id!=='string'||typeof body.serviceName!=='string'||typeof body.amountMinor!=='number'||typeof body.currency!=='string'||typeof body.nextChargeDate!=='string')return Response.json({error:'Заповніть усі поля запису.'},{status:400});
+    const result=await updateSubscriptionRadarItem(auth.user.id,{id:body.id,serviceName:body.serviceName,amountMinor:body.amountMinor,currency:body.currency,nextChargeDate:body.nextChargeDate});
+    if(!result.ok)return Response.json({error:result.error},{status:result.error==='Запис не знайдено.'?404:400});
     return Response.json(await subscriptionRadarForUser(auth.user.id),{headers:{'Cache-Control':'private, no-store'}});
   }
   return Response.json({error:'Невідома дія.'},{status:400});

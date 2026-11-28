@@ -8,7 +8,7 @@ type ScanRow={id:string;url:string;title:string;score:number;result_json:string;
 
 export async function accountExport(userId:string){
   await Promise.all([ensureTranslationDb(),ensureEmailReminderDb(),ensureDomainIndexDb()]);
-  const [user,verification,scans,notes,subscriptions,payments,legalAcceptances,emailReminderPreferences,domainIndexConsent,domainCorrectionRequests,sharedSpaces,sharedItems,sharedSpacePayments,sharedSpaceLegalAcceptances,developerApiKeys,telegramAccount,telegramGroups]=await Promise.all([
+  const [user,verification,scans,notes,subscriptions,payments,legalAcceptances,emailReminderPreferences,domainIndexConsent,domainCorrectionRequests,sharedSpaces,sharedItems,sharedSpacePayments,sharedSpaceLegalAcceptances,developerApiKeys,telegramAccount,telegramGroups,manualSubscriptions]=await Promise.all([
     env.DB.prepare(`SELECT email,created_at FROM users WHERE id=?`).bind(userId).first<{email:string;created_at:string}>(),
     env.DB.prepare(`SELECT verified_at FROM email_verification_status WHERE user_id=?`).bind(userId).first<{verified_at:string}>(),
     env.DB.prepare(`SELECT id,url,title,score,result_json,created_at,translation_plan FROM scans WHERE user_id=? ORDER BY created_at DESC`).bind(userId).all<ScanRow>(),
@@ -26,6 +26,7 @@ export async function accountExport(userId:string){
     env.DB.prepare(`SELECT id,label,key_prefix,created_at,last_used_at,revoked_at FROM developer_api_keys WHERE user_id=? ORDER BY created_at DESC`).bind(userId).all(),
     env.DB.prepare(`SELECT telegram_username,first_name,linked_at,last_used_at FROM telegram_accounts WHERE user_id=?`).bind(userId).first(),
     env.DB.prepare(`SELECT chat_id,title,linked_at FROM telegram_group_authorizations WHERE owner_user_id=? ORDER BY linked_at DESC`).bind(userId).all(),
+    env.DB.prepare(`SELECT id,name,amount,currency,cycle,next_date,status,reminder_enabled,created_at,updated_at FROM manual_subscriptions WHERE user_id=? ORDER BY next_date,created_at`).bind(userId).all(),
   ]);
   if(!user)throw new Error('Акаунт не знайдено.');
   const reports=(scans.results||[]).map(row=>{
@@ -35,7 +36,7 @@ export async function accountExport(userId:string){
   });
   const planner=notes.results||[];
   return{
-    json:{format:'sift-account-export',version:1,exportedAt:new Date().toISOString(),account:{email:user.email,createdAt:user.created_at,emailVerified:Boolean(verification?.verified_at)},reports,planner,emailReminderPreferences:emailReminderPreferences?{enabled:emailReminderPreferences.enabled===1,updatedAt:emailReminderPreferences.updated_at}:null,domainIndexConsent:domainIndexConsent?{enabled:domainIndexConsent.enabled===1,agreedAt:domainIndexConsent.agreed_at,updatedAt:domainIndexConsent.updated_at}:null,domainCorrectionRequests:domainCorrectionRequests.results||[],subscriptions:subscriptions.results||[],payments:payments.results||[],legalAcceptances:legalAcceptances.results||[],sharedSpaces:sharedSpaces.results||[],sharedSpaceItems:sharedItems.results||[],sharedSpacePayments:sharedSpacePayments.results||[],sharedSpaceLegalAcceptances:sharedSpaceLegalAcceptances.results||[],developerApiKeys:developerApiKeys.results||[],telegramIntegration:telegramAccount?{...telegramAccount,groups:telegramGroups.results||[]}:null},
+    json:{format:'sift-account-export',version:1,exportedAt:new Date().toISOString(),account:{email:user.email,createdAt:user.created_at,emailVerified:Boolean(verification?.verified_at)},reports,planner,emailReminderPreferences:emailReminderPreferences?{enabled:emailReminderPreferences.enabled===1,updatedAt:emailReminderPreferences.updated_at}:null,domainIndexConsent:domainIndexConsent?{enabled:domainIndexConsent.enabled===1,agreedAt:domainIndexConsent.agreed_at,updatedAt:domainIndexConsent.updated_at}:null,domainCorrectionRequests:domainCorrectionRequests.results||[],manualSubscriptions:manualSubscriptions.results||[],subscriptions:subscriptions.results||[],payments:payments.results||[],legalAcceptances:legalAcceptances.results||[],sharedSpaces:sharedSpaces.results||[],sharedSpaceItems:sharedItems.results||[],sharedSpacePayments:sharedSpacePayments.results||[],sharedSpaceLegalAcceptances:sharedSpaceLegalAcceptances.results||[],developerApiKeys:developerApiKeys.results||[],telegramIntegration:telegramAccount?{...telegramAccount,groups:telegramGroups.results||[]}:null},
     csv:buildHistoryCsv(reports.map(report=>({id:String(report.id),createdAt:String(report.createdAt),result:report as {title:string;url:string;score:number;prices?:string[];verdict?:string;findings:Array<unknown>}})),planner as Array<{scan_id:string;status:string;note:string;review_at?:string|null}>)
   };
 }

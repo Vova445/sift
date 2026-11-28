@@ -38,7 +38,7 @@ export async function ensureSubscriptionRadarDb(){
 
 function emailDomain(){const domain=String(vars().EMAIL_RADAR_DOMAIN||'').trim().toLowerCase().replace(/^@/,'');return domain.length<=197&&/^[a-z0-9](?:[a-z0-9.-]{0,195}[a-z0-9])?$/.test(domain)&&domain.includes('.')&&!domain.includes('..')?domain:''}
 function addressFor(token:string){const domain=emailDomain();return domain?`radar+${token}@${domain}`:''}
-function normalizedKey(value:string){return value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)}
+function normalizedKey(value:string){return value.normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,100)}
 function readRecipientToken(recipient:string){
   const match=recipient.match(/(?:^|[<\s,;])radar\+([a-f0-9]{50})@([a-z0-9.-]+)(?=$|[>\s,;])/i);
   if(!match||match[2].toLowerCase()!==emailDomain())return null;
@@ -88,14 +88,14 @@ function evidenceIncludesDate(evidence:string,iso:string){
   const compact=evidence.replace(/\s+/g,' ');if(compact.includes(iso))return true;
   const expected=iso.split('-').map(Number),quotedDate=/\b(\d{1,2})\s+([a-zа-яіїє]+)\s+(\d{4})\b|\b([a-zа-яіїє]+)\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(\d{4})\b/giu;let match:RegExpExecArray|null;
   while((match=quotedDate.exec(compact))){const day=Number(match[1]||match[5]),month=monthMap[(match[2]||match[4]).toLowerCase()],year=Number(match[3]||match[6]);if(year===expected[0]&&month===expected[1]&&day===expected[2])return true}
-  const numeric=/\b(\d{1,2})[./](\d{1,2})[./](\d{4})\b/g;while((match=numeric.exec(compact))){const a=Number(match[1]),b=Number(match[2]),year=Number(match[3]);if(year===expected[0]&&((a===expected[2]&&b===expected[1])||(b===expected[2]&&a===expected[1])))return true}
+  const numeric=/\b(\d{1,2})[./](\d{1,2})[./](\d{4})\b/g;while((match=numeric.exec(compact))){const a=Number(match[1]),b=Number(match[2]),year=Number(match[3]);if(year!==expected[0])continue;if(a>12&&a===expected[2]&&b===expected[1])return true;if(b>12&&b===expected[2]&&a===expected[1])return true}
   return false;
 }
 function evidenceIncludesAmount(evidence:string,amount:number,currency:string){
   const codes:Record<string,RegExp>={USD:/\bUSD\b|\$/i,EUR:/\bEUR\b|€/i,GBP:/\bGBP\b|£/i,UAH:/\bUAH\b|₴|грн/i,PLN:/\bPLN\b|zł/i,CAD:/\bCAD\b/i,AUD:/\bAUD\b/i,JPY:/\bJPY\b|¥/i};
   if(!codes[currency]?.test(evidence))return false;
   const numbers=evidence.match(/\d[\d.,\u00a0 ]*/g)||[];
-  return numbers.some(raw=>{const cleaned=raw.replace(/[\u00a0 ]/g,'').replace(/,(?=\d{3}(?:\D|$))/g,'');const decimal=cleaned.includes('.')?cleaned:cleaned.includes(',')?cleaned.replace(',', '.'):cleaned;const value=Number(decimal);return Number.isFinite(value)&&Math.abs(value-amount)<0.005});
+  return numbers.some(raw=>{let cleaned=raw.replace(/[\u00a0 ]/g,'');const comma=cleaned.lastIndexOf(','),dot=cleaned.lastIndexOf('.');if(comma>=0&&dot>=0){const decimalAt=Math.max(comma,dot),whole=cleaned.slice(0,decimalAt).replace(/[.,]/g,''),fraction=cleaned.slice(decimalAt+1).replace(/[.,]/g,'');cleaned=`${whole}.${fraction}`}else if(comma>=0||dot>=0){const separator=comma>=0?',':'.',at=cleaned.lastIndexOf(separator),fraction=cleaned.length-at-1;if(fraction===3)cleaned=cleaned.replace(/[.,]/g,'');else cleaned=`${cleaned.slice(0,at).replace(/[.,]/g,'')}.${cleaned.slice(at+1).replace(/[.,]/g,'')}`}const value=Number(cleaned);return Number.isFinite(value)&&Math.abs(value-amount)<0.005});
 }
 function parseCandidate(text:string,result:AiResult){
   const service=result.service_name.trim().replace(/\s+/g,' ').slice(0,120),currency=result.currency;
@@ -178,6 +178,17 @@ export async function createSubscriptionRadarAddress(userId:string,rotate=false)
 }
 export async function setSubscriptionRadarEnabled(userId:string,enabled:boolean){await ensureSubscriptionRadarDb();await vars().DB.prepare(`UPDATE subscription_radar_addresses SET enabled=?,updated_at=? WHERE user_id=?`).bind(enabled?1:0,new Date().toISOString(),userId).run()}
 export async function deleteSubscriptionRadarItem(userId:string,itemId:string){await ensureSubscriptionRadarDb();const result=await vars().DB.prepare(`DELETE FROM subscription_radar_items WHERE id=? AND user_id=?`).bind(itemId,userId).run();return(result.meta?.changes||0)>0}
+export async function updateSubscriptionRadarItem(userId:string,input:{id:string;serviceName:string;amountMinor:number;currency:string;nextChargeDate:string}){
+  await ensureSubscriptionRadarDb();
+  const serviceName=input.serviceName.trim().replace(/\s+/g,' ').slice(0,120),serviceKey=normalizedKey(serviceName);
+  if(!input.id||input.id.length>100||!serviceName||!serviceKey||!Number.isSafeInteger(input.amountMinor)||input.amountMinor<1||input.amountMinor>100_000_000_000||!['USD','EUR','GBP','UAH','PLN','CAD','AUD','JPY'].includes(input.currency)||!validIsoDate(input.nextChargeDate))return{ok:false as const,error:'Перевірте назву, суму, валюту й дату.'};
+  const db=vars().DB,now=new Date().toISOString();
+  try{
+    const result=await db.prepare(`UPDATE subscription_radar_items SET service_key=?,service_name=?,amount_minor=?,currency=?,next_charge_date=?,updated_at=? WHERE id=? AND user_id=?`).bind(serviceKey,serviceName,input.amountMinor,input.currency,input.nextChargeDate,now,input.id,userId).run();
+    if(!(result.meta?.changes||0))return{ok:false as const,error:'Запис не знайдено.'};
+    return{ok:true as const};
+  }catch{return{ok:false as const,error:'Існує інший запис цього сервісу на цю дату. Змініть дату або видаліть дублікат.'}}
+}
 export async function deleteSubscriptionRadarData(userId:string){
   await ensureSubscriptionRadarDb();const db=vars().DB;
   await db.batch([db.prepare(`DELETE FROM subscription_radar_items WHERE user_id=?`).bind(userId),db.prepare(`DELETE FROM subscription_radar_receipts WHERE user_id=?`).bind(userId)]);

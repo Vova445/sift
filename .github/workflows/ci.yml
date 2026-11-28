@@ -15,6 +15,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  mobile:
+    name: mobile-config-and-bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: TypeScript check
+        working-directory: mobile
+        run: npm run typecheck
+
+      - name: Validate Expo app configuration
+        working-directory: mobile
+        run: npx expo config --type public --json
+
+      - name: Bundle Android and iOS JavaScript
+        working-directory: mobile
+        run: npx expo export --platform android --platform ios --output-dir "$RUNNER_TEMP/sift-mobile-export"
+
   verify:
     name: verify
     runs-on: ubuntu-latest
