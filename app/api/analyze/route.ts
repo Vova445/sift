@@ -29,10 +29,10 @@ export async function POST(req:Request){
   if(!planLimit.allowed)return rateLimitedResponse('Вичерпано хвилинний ліміт аналізу для вашого тарифу. Спробуйте пізніше.',planLimit.retryAfter);
   if(access.plan==='free'){
    freeReservation=await reserveFreeScan(ownerKey,user?.id||null,body.deviceId,ipKey);
-   if(!freeReservation)return Response.json({error:'Безкоштовний ліміт — 3 перевірки на місяць. Оберіть One Sift або Pro.'},{status:402});
+   if(!freeReservation)return Response.json({error:'Безкоштовний ліміт — 3 перевірки на місяць. Оберіть One B4Bill або Pro.'},{status:402});
   }else if(!(await can(user,'unlimited_scans',{access}))){
    oneReservation=await reserveOne(user!.id);
-   if(!oneReservation)return Response.json({error:'One Sift уже використано. Активуйте ще один або перейдіть на Pro.'},{status:402});
+   if(!oneReservation)return Response.json({error:'One B4Bill уже використано. Активуйте ще один або перейдіть на Pro.'},{status:402});
   }
   const result=await analyzeUrl(body.url);
   const paidEvidence=await can(user,'full_evidence',{access,translationPlan:access.plan==='one'?'one':null});
@@ -42,7 +42,7 @@ export async function POST(req:Request){
   await recordFunnelEventSafely(body.analyticsSessionId,'analyze');
   freeReservation=null;
   oneReservation=null;
-  const visible=!paidEvidence?{...result,findings:result.findings.slice(0,2).map(x=>({...x,evidence:'Повний доказ доступний у One Sift або Pro'})),lockedCount:Math.max(0,result.findings.length-2)}:result;
+  const visible=!paidEvidence?{...result,findings:result.findings.slice(0,2).map(x=>({...x,evidence:'Повний доказ доступний у One B4Bill або Pro'})),lockedCount:Math.max(0,result.findings.length-2)}:result;
   return Response.json({id,translationPlan,...visible,access:await accessFor(user?.id||null,body.deviceId,ownerKey,ipKey)});
  }catch(e){
   if(freeReservation){try{await releaseFreeScan(freeReservation)}catch{}}

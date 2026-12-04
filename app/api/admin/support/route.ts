@@ -81,7 +81,7 @@ export async function POST(req:Request){
     const sub=await db().prepare(`SELECT status,expires_at FROM subscriptions WHERE id=? AND user_id=? AND plan=?`).bind(reference,order.user_id,order.plan).first<{status:string;expires_at:string}>();
     await writeSupportAudit({actorUserId:auth.user.id,action:body.action==='reconcile_pro'?'reconcile_pro':'reconcile_payment',targetUserId:order.user_id,orderReference:reference,details:{providerStatus:'Approved',subscriptionCreated:Boolean(sub),plan:order.plan}});
     if(!sub||!['active','trialing'].includes(sub.status)||Date.parse(sub.expires_at)<=Date.now())return Response.json({error:'Оплату підтверджено, але право доступу не стало активним. Перевірте стан вручну.',confirmedPaid:true},{status:409});
-    return Response.json({ok:true,message:order.plan==='pro'?'Оплату підтверджено у WayForPay, доступ Sift Pro синхронізовано.':'Оплату підтверджено у WayForPay, звіт One Sift активовано.',subscription:sub});
+    return Response.json({ok:true,message:order.plan==='pro'?'Оплату підтверджено у WayForPay, доступ B4Bill Pro синхронізовано.':'Оплату підтверджено у WayForPay, звіт One B4Bill активовано.',subscription:sub});
   }
   return Response.json({error:'Невідома дія.'},{status:400});
 }

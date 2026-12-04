@@ -45,11 +45,11 @@ export default function ReportEvidence({report,translations={},translatingKey=nu
             <div className="evidenceLanguageSwitch" role="group" aria-label={`Мова доказу: ${finding.title}`}>
               {languageOptions.map(option=><button key={option.value} type="button" aria-label={option.label} aria-pressed={selectedLanguage===option.value} onClick={()=>chooseLanguage(option.value)}>{option.short}</button>)}
             </div>
-            {finding.evidence==='Повний доказ доступний у One Sift або Pro'
-              ? <div className="evidenceLocked"><span className="evidenceBlur" aria-hidden="true"><i/><i/><i/></span><div><LockKeyhole size={15}/><b>Цитату приховано у Free</b><small>Першоджерело й тип умови доступні в описі. Повний доказ відкриває One Sift або Pro.</small>{onUnlockTranslation&&<button type="button" onClick={onUnlockTranslation}>Відкрити план <BadgeCheck size={13}/></button>}</div></div>
+            {finding.evidence==='Повний доказ доступний у One B4Bill або Pro'
+              ? <div className="evidenceLocked"><span className="evidenceBlur" aria-hidden="true"><i/><i/><i/></span><div><LockKeyhole size={15}/><b>Цитату приховано у Free</b><small>Першоджерело й тип умови доступні в описі. Повний доказ відкриває One B4Bill або Pro.</small>{onUnlockTranslation&&<button type="button" onClick={onUnlockTranslation}>Відкрити план <BadgeCheck size={13}/></button>}</div></div>
               : <blockquote>{translated||`“${finding.evidence}”`}</blockquote>}
             {confidence==='low'&&<p className="lowConfidenceNote"><ShieldAlert size={14}/> Не вдалося визначити впевнено. Перевірте цитату на сторінці продавця.</p>}
-            {translatedLanguage&&!translated&&!isTranslating&&actionLabel&&actionLabel!=='Показати переклад'&&<div className="translationLocked"><LockKeyhole size={14}/><span>Переклад доказу доступний у One Sift або Pro.</span>{onUnlockTranslation&&<button type="button" onClick={onUnlockTranslation}>Відкрити план</button>}</div>}
+            {translatedLanguage&&!translated&&!isTranslating&&actionLabel&&actionLabel!=='Показати переклад'&&<div className="translationLocked"><LockKeyhole size={14}/><span>Переклад доказу доступний у One B4Bill або Pro.</span>{onUnlockTranslation&&<button type="button" onClick={onUnlockTranslation}>Відкрити план</button>}</div>}
             {isTranslating&&<p className="translationPending" role="status">Перекладаємо доказ…</p>}
             {key&&translationErrors[key]&&<small className="translateFailure" role="status">{translationErrors[key]}</small>}
           </>}

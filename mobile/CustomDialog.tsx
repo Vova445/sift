@@ -18,7 +18,7 @@ export default function CustomDialog({ request, onClose }: { request: DialogRequ
     <Pressable style={StyleSheet.absoluteFill} onPress={dismissOnBackdrop ? onClose : undefined} accessibilityLabel="Закрити діалог" />
     <View style={styles.card} accessibilityRole="alert">
       <View style={styles.accent}/>
-      <Text style={styles.kicker}>SIFT · ПОВІДОМЛЕННЯ</Text>
+      <Text style={styles.kicker}>B4Bill · ПОВІДОМЛЕННЯ</Text>
       <Text style={styles.title}>{request.title}</Text>
       <Text style={styles.message}>{request.message}</Text>
       <View style={styles.actions}>

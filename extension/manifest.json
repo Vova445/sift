@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Sift — Checkout Detector",
-  "short_name": "Sift",
+  "name": "B4Bill — Checkout Detector",
+  "short_name": "B4Bill",
   "version": "1.0.0",
   "description": "Підказує перевірити умови перед оплатою. Не читає й не надсилає дані форм.",
   "icons": {
-    "128": "icons/sift-logo.png"
+    "128": "icons/b4bill-logo.png"
   },
   "permissions": [
     "activeTab",
@@ -16,10 +16,21 @@
     "https://*/*"
   ],
   "action": {
-    "default_title": "Sift: перевірка перед оплатою",
+    "default_title": "B4Bill: перевірка перед оплатою",
     "default_popup": "popup.html",
     "default_icon": {
-      "128": "icons/sift-logo.png"
+      "128": "icons/b4bill-logo.png"
     }
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/b4bill-logo.png"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
 }

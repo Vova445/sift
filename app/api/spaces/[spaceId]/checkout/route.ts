@@ -12,7 +12,7 @@ export async function POST(req: Request, { params }: Context) {
   if (!user.emailVerified) return Response.json({ error: 'Підтвердіть email перед оплатою.' }, { status: 403, headers: noStore });
   const config = wayForPayConfig(), testMode = config.mode === 'sandbox', appUrl = canonicalAppUrl(config.appBaseUrl, testMode);
   if (!appUrl) return Response.json({ error: 'Платіжний сервіс тимчасово недоступний.' }, { status: 503, headers: noStore });
-  if (!sameOriginBillingRequest(req, appUrl)) return Response.json({ error: 'Запит оплати має надійти з офіційного сайту Sift.' }, { status: 403, headers: noStore });
+  if (!sameOriginBillingRequest(req, appUrl)) return Response.json({ error: 'Запит оплати має надійти з офіційного сайту B4Bill.' }, { status: 403, headers: noStore });
   if (!config.merchantAccount || !config.secret) return Response.json({ error: 'WayForPay ще не налаштовано на сервері.' }, { status: 503, headers: noStore });
   if (testMode && !sandboxAllowed(user.email)) return Response.json({ error: 'Sandbox checkout обмежено тестовим списком акаунтів.' }, { status: 403, headers: noStore });
   if (!merchantDomainMatches(config.domain, appUrl)) return Response.json({ error: 'Налаштуйте WAYFORPAY_MERCHANT_DOMAIN відповідно до APP_BASE_URL.' }, { status: 503, headers: noStore });
@@ -26,7 +26,7 @@ export async function POST(req: Request, { params }: Context) {
   const order = await createSharedSpacePayment({ spaceId, ownerId: user.id, reference, testMode, legalConsent: body.legalConsent });
   if (order.kind === 'consent_required') return Response.json({ error: 'Для оплати прийміть Умови й Політику повернення, підтвердьте ознайомлення з приватністю та негайний початок послуги.' }, { status: 400, headers: noStore });
   if (order.kind === 'missing') return Response.json({ error: 'Простір не знайдено або його закрито.' }, { status: 404, headers: noStore });
-  const orderDate = Math.floor(Date.now() / 1000), amount = order.amountUah, productName = ['Спільний простір Sift · 30 днів'];
+  const orderDate = Math.floor(Date.now() / 1000), amount = order.amountUah, productName = ['Спільний простір B4Bill · 30 днів'];
   const fields = { merchantAccount: config.merchantAccount, merchantDomainName: config.domain, orderReference: reference, orderDate, amount, currency: 'UAH', productName, productCount: [1], productPrice: [amount] };
   const form = {
     ...fields,

@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "Sift",
+    "name": "B4Bill",
     "slug": "sift-mobile",
     "version": "0.1.0",
-    "icon": "./assets/sift-icon.png",
+    "icon": "./assets/b4bill-icon.png",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "statusBar": { "hidden": true, "barStyle": "dark-content", "backgroundColor": "#f7f8f4" },

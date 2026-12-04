@@ -48,10 +48,10 @@ export default function RewardsWallet() {
   if (!loaded) return null;
   const quotaPercent = Math.min(100, Math.round(quota.used / Math.max(1, quota.limit) * 100));
   return <section className="rewardWallet" aria-labelledby="reward-wallet-title">
-    <header><span className="rewardWalletIcon"><Gift aria-hidden="true"/></span><div><small>НАГОРОДИ SIFT</small><h2 id="reward-wallet-title">Ваші переваги</h2><p>Бонуси з’являються після серверного підтвердження досягнення.</p></div></header>
+    <header><span className="rewardWalletIcon"><Gift aria-hidden="true"/></span><div><small>НАГОРОДИ B4Bill</small><h2 id="reward-wallet-title">Ваші переваги</h2><p>Бонуси з’являються після серверного підтвердження досягнення.</p></div></header>
     {error ? <p className="rewardWalletError" role="status">{error}</p> : <>
-    <div className="rewardWalletQuota" aria-label="Квартальна квота безкоштовних кредитів One Sift">
-      <div><span><small>КВАРТАЛЬНА КВОТА ONE SIFT</small><b>{quota.used}<em>/{quota.limit}</em></b></span><small>{quota.quarter ? quarterLabel(quota.quarter) : 'Поточний квартал UTC'}</small></div>
+    <div className="rewardWalletQuota" aria-label="Квартальна квота безкоштовних кредитів One B4Bill">
+      <div><span><small>КВАРТАЛЬНА КВОТА ONE B4Bill</small><b>{quota.used}<em>/{quota.limit}</em></b></span><small>{quota.quarter ? quarterLabel(quota.quarter) : 'Поточний квартал UTC'}</small></div>
       <span className="rewardWalletQuotaTrack" role="progressbar" aria-label="Використано кредитів у цьому кварталі" aria-valuemin={0} aria-valuemax={quota.limit} aria-valuenow={Math.min(quota.used, quota.limit)}><i style={{ width: `${quotaPercent}%` }}/></span>
       <p>За квартал можна отримати до {quota.limit} безкоштовних кредитів. Зараховуються лише нагороди, видані за цей період.</p>
     </div>
@@ -59,8 +59,8 @@ export default function RewardsWallet() {
       const Icon = item.type === 'one_credit' ? CircleDollarSign : item.type === 'pro_discount_50' ? Percent : BellRing;
       const status = item.status === 'available' ? 'Доступна' : item.status === 'reserved' ? 'Зарезервована' : item.status === 'redeemed' ? 'Використана' : item.status === 'capped' ? 'Квартальний ліміт вичерпано' : 'Завершилася';
       return <article className={`rewardWalletCard ${item.status}`} key={item.id}><span><Icon aria-hidden="true"/></span><div><div className="rewardWalletTitle"><b>{item.title}</b><strong>{status}</strong></div><p>{item.description}</p><small>{dateLabel(item.expiresAt)}{item.quarter ? ` · Квота ${item.quarter}` : ''}</small></div></article>;
-    })}</div> : <div className="rewardWalletEmpty"><span><Gift aria-hidden="true"/></span><div><b>Поки немає нагород</b><p>Виконуйте умови досягнень у Sift. Отриманий кредит, знижка або пріоритетні сповіщення з’являться тут зі строком дії.</p><a href="#achievements">Переглянути досягнення <ShieldCheck aria-hidden="true"/></a></div></div>}
-    <p className="rewardWalletFootnote"><ShieldCheck aria-hidden="true"/> Кредит One Sift зараховується після збереження повного звіту; сума квартальної квоти показана вище.</p>
+    })}</div> : <div className="rewardWalletEmpty"><span><Gift aria-hidden="true"/></span><div><b>Поки немає нагород</b><p>Виконуйте умови досягнень у B4Bill. Отриманий кредит, знижка або пріоритетні сповіщення з’являться тут зі строком дії.</p><a href="#achievements">Переглянути досягнення <ShieldCheck aria-hidden="true"/></a></div></div>}
+    <p className="rewardWalletFootnote"><ShieldCheck aria-hidden="true"/> Кредит One B4Bill зараховується після збереження повного звіту; сума квартальної квоти показана вище.</p>
     </>}
   </section>;
 }

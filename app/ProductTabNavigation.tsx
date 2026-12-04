@@ -80,9 +80,9 @@ export default function ProductTabNavigation() {
     : tabs;
   return (
     <>
-      <aside className={`productSidebar${isAdmin ? ' hasAdmin' : ''}`} aria-label="Навігація Sift">
-        <Link className="productSidebarBrand" href="/"><span aria-hidden="true">S</span><b>SIFT</b></Link>
-        <small className="productSidebarLabel">РОЗДІЛИ SIFT</small>
+      <aside className={`productSidebar${isAdmin ? ' hasAdmin' : ''}`} aria-label="Навігація B4Bill">
+        <Link className="productSidebarBrand" href="/"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><b>B4Bill</b></Link>
+        <small className="productSidebarLabel">РОЗДІЛИ B4Bill</small>
         <nav className="productSidebarNav">
           {visibleTabs.map(({ key, label, href, Icon }) => <a key={key} href={href} aria-current={activeTab === key ? 'page' : undefined}>
             <Icon aria-hidden="true"/><span>{label}</span>
@@ -94,7 +94,7 @@ export default function ProductTabNavigation() {
         </div>
         <p className="productSidebarFoot">Зрозуміло до оплати.<br/><span>KNOW BEFORE YOU PAY</span></p>
       </aside>
-      <nav className={`productTabNav${isAdmin ? ' hasAdmin' : ''}`} aria-label="Навігація Sift">
+      <nav className={`productTabNav${isAdmin ? ' hasAdmin' : ''}`} aria-label="Навігація B4Bill">
         {tabs.map(({ key, label, href, Icon }) => <a key={key} href={href} aria-current={activeTab === key ? 'page' : undefined} aria-label={label} title={label}>
           <Icon aria-hidden="true"/><span>{label}</span>
         </a>)}

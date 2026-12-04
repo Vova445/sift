@@ -32,7 +32,7 @@ export async function POST(req:Request){
   const access=await accessFor(user.id);
   const finding=await scanFindingForTranslation(body.scanId,user.id,Number(body.findingIndex));
   if(!finding)return Response.json({error:'Доказ не знайдений у ваших збережених звітах'},{status:404});
-  const denied=await guardFeature(user,'translate',{access,translationPlan:finding.translationPlan,message:access.plan==='free'?'Переклад доступний у One Sift і Pro':'One Sift перекладає докази лише у звіті, відкритому цим тарифом. Pro перекладає всю вашу історію.'});
+  const denied=await guardFeature(user,'translate',{access,translationPlan:finding.translationPlan,message:access.plan==='free'?'Переклад доступний у One B4Bill і Pro':'One B4Bill перекладає докази лише у звіті, відкритому цим тарифом. Pro перекладає всю вашу історію.'});
   if(denied)return denied;
   scanId=body.scanId;
   const findingIndex=Number(body.findingIndex);

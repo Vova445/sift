@@ -32,6 +32,6 @@ export async function DELETE(req:Request){
  try{body=await req.json() as {challengeId?:unknown;proof?:unknown;upgrade?:import('../../../lib/password-protocol').ClientPasswordCredentials;upgradeProof?:unknown;confirmation?:unknown}}catch{return Response.json({error:'Некоректний запит.'},{status:400})}
  if(body.confirmation!=='ВИДАЛИТИ'||typeof body.challengeId!=='string'||typeof body.proof!=='string')return Response.json({error:'Підтвердіть видалення й введіть пароль.'},{status:400});
  try{await verifyPasswordProofForEmail(user.email,'delete',body.challengeId,body.proof,body.upgrade,body.upgradeProof)}catch{return Response.json({error:'Неправильний пароль. Акаунт не видалено.'},{status:401})}
- try{await deleteAccountData(user);return Response.json({ok:true,message:'Акаунт і дані Sift видалено. Регулярні платежі скасовано.'},{headers:{'Set-Cookie':sessionCookie('',0),'Cache-Control':'no-store'}})}
+ try{await deleteAccountData(user);return Response.json({ok:true,message:'Акаунт і дані B4Bill видалено. Регулярні платежі скасовано.'},{headers:{'Set-Cookie':sessionCookie('',0),'Cache-Control':'no-store'}})}
  catch(error){return Response.json({error:error instanceof Error?error.message:'Не вдалося видалити акаунт. Дані збережено.'},{status:409})}
 }

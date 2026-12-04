@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import type {ReactNode} from 'react';
 
 export const metadata:Metadata={
-  title:'Підтвердження email — Sift',
+  title:'Підтвердження email — B4Bill',
   alternates:{canonical:'/verify-email'},
   robots:{index:false,follow:false,googleBot:{index:false,follow:false}},
 };

@@ -12,9 +12,9 @@ const description='Перевірте ціну, автопродовження, 
 const jsonLdMarkup=serializeStructuredData();
 
 export const metadata:Metadata={
-  ...pageMetadata('/','Sift — know before you pay',description),
+  ...pageMetadata('/','B4Bill — know before you pay',description),
   metadataBase:new URL(SITE_URL),
-  icons:{icon:'/favicon.svg'},
+  icons:{icon:'/b4bill-logo.png'},
 };
 export const viewport:Viewport={width:'device-width',initialScale:1,viewportFit:'cover'};
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="uk"><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLdMarkup}}/>{children}<ProductTabNavigation/><FunnelAnalyticsConsent/></body></html>}

@@ -72,7 +72,7 @@ export function firstHttpUrl(text: string) {
 export function formatTelegramReport(result: { id?: string; score: number; decision: 'buy' | 'wait' | 'close'; verdict: string; prices: string[]; findings: Array<{ title: string; summary: string; evidence: string; confidence: string }>; url: string }) {
   const decision = result.decision === 'buy' ? 'Ключові умови знайдено' : result.decision === 'close' ? 'Краще закрити сторінку' : 'Почекайте й перевірте умови';
   const lines = [
-    `Sift · ${result.score}/100`,
+    `B4Bill · ${result.score}/100`,
     decision,
     result.verdict,
     result.prices.length ? `Знайдені ціни: ${result.prices.slice(0, 4).join(', ')}` : 'Ціну не вдалося підтвердити.',
@@ -82,7 +82,7 @@ export function formatTelegramReport(result: { id?: string; score: number; decis
     'Це автоматичне резюме умов, не гарантія безпеки покупки. Перевірте першоджерело перед оплатою.',
   ].filter(Boolean);
   let output = lines.join('\n');
-  if (output.length > 3900) output = `${output.slice(0, 3860)}…\nРезюме скорочено. Відкрийте збережений звіт у Sift.`;
+  if (output.length > 3900) output = `${output.slice(0, 3860)}…\nРезюме скорочено. Відкрийте збережений звіт у B4Bill.`;
   return output;
 }
 
@@ -123,23 +123,23 @@ async function handleMessage(request: Request, message: TelegramMessage, updateI
   if ((command === '/start' || command === '/link') && args[0]) {
     if (chat.type !== 'private') { await reply('Для прив’язки акаунта відкрийте приватний чат із ботом і надішліть /link КОД.'); return; }
     const ownerId = await telegramLinkCodeUserId(args[0]);
-    if (!ownerId || !await linkedProUser(ownerId)) { await reply('Код недійсний, прострочений або для нього вже немає активного Pro. Створіть нове посилання в Sift → Dashboard → Інтеграції.'); return; }
+    if (!ownerId || !await linkedProUser(ownerId)) { await reply('Код недійсний, прострочений або для нього вже немає активного Pro. Створіть нове посилання в B4Bill → Dashboard → Інтеграції.'); return; }
     const linked = await telegramLinkOwner(args[0], { id: telegramUserId, username: from.username, firstName: from.first_name });
-    if (!linked.ok) { await reply('Цей Telegram або Sift акаунт уже прив’язаний до іншого користувача. Спершу відв’яжіть попередній акаунт.'); return; }
-    await reply('Telegram підключено до Sift Pro. Надішліть посилання на умови для аналізу. Для спільної групи додайте бота й надішліть там /allowgroup.');
+    if (!linked.ok) { await reply('Цей Telegram або B4Bill акаунт уже прив’язаний до іншого користувача. Спершу відв’яжіть попередній акаунт.'); return; }
+    await reply('Telegram підключено до B4Bill Pro. Надішліть посилання на умови для аналізу. Для спільної групи додайте бота й надішліть там /allowgroup.');
     return;
   }
 
   if (command === '/start' || command === '/help') {
     const config = telegramBotConfig();
-    await reply(`Sift перевіряє сторінки тарифів і умов.\n\n1. Увійдіть у Sift Pro.\n2. Dashboard → Інтеграції → Підключити Telegram.\n3. Перейдіть у приватний чат${config.startUrl ? ` ${config.startUrl}` : ' з ботом'} або надішліть /link КОД.\n4. Надішліть URL для перевірки.\n\nУ групі власник інтеграції має надіслати /allowgroup. Усі перевірки йдуть у межах ліміту Pro: 30 запитів за хвилину на акаунт. Звіт зберігається в Dashboard.`);
+    await reply(`B4Bill перевіряє сторінки тарифів і умов.\n\n1. Увійдіть у B4Bill Pro.\n2. Dashboard → Інтеграції → Підключити Telegram.\n3. Перейдіть у приватний чат${config.startUrl ? ` ${config.startUrl}` : ' з ботом'} або надішліть /link КОД.\n4. Надішліть URL для перевірки.\n\nУ групі власник інтеграції має надіслати /allowgroup. Усі перевірки йдуть у межах ліміту Pro: 30 запитів за хвилину на акаунт. Звіт зберігається в Dashboard.`);
     return;
   }
 
   const ownAccount = await telegramAccount(telegramUserId);
   if (command === '/unlink') {
-    if (chat.type !== 'private') { await reply('Відв’язати Telegram можна в приватному чаті командою /unlink або в Sift → Інтеграції.'); return; }
-    if (!ownAccount) { await reply('Цей Telegram не прив’язаний до Sift.'); return; }
+    if (chat.type !== 'private') { await reply('Відв’язати Telegram можна в приватному чаті командою /unlink або в B4Bill → Інтеграції.'); return; }
+    if (!ownAccount) { await reply('Цей Telegram не прив’язаний до B4Bill.'); return; }
     await unlinkTelegram(ownAccount.user_id);
     await reply('Telegram відв’язано. Доступ груп і bot-перевірки припинено.');
     return;
@@ -147,13 +147,13 @@ async function handleMessage(request: Request, message: TelegramMessage, updateI
 
   if (command === '/allowgroup') {
     if (chat.type === 'private') { await reply('Додайте бота в групу, а потім надішліть там /allowgroup.'); return; }
-    if (!ownAccount || !await linkedProUser(ownAccount.user_id)) { await reply('Спершу підключіть активний Sift Pro у приватному чаті з ботом.'); return; }
+    if (!ownAccount || !await linkedProUser(ownAccount.user_id)) { await reply('Спершу підключіть активний B4Bill Pro у приватному чаті з ботом.'); return; }
     let memberCount: number;
     try { memberCount = await telegramGroupMemberCount(chatId); }
     catch { await reply('Не вдалося перевірити кількість учасників. Групу не підключено; перевірте, що бот доданий до неї, і повторіть /allowgroup.'); return; }
-    if (memberCount > 10) { await reply('Sift підтримує групи максимум із 10 учасниками. Зменште групу й повторіть /allowgroup.'); return; }
+    if (memberCount > 10) { await reply('B4Bill підтримує групи максимум із 10 учасниками. Зменште групу й повторіть /allowgroup.'); return; }
     await authorizeTelegramGroup({ chatId, userId: ownAccount.user_id, telegramUserId, title: chat.title || 'Telegram group' });
-    await reply('Групу підключено. Учасники можуть надсилати посилання; ліміт 30 аналізів за хвилину спільний з акаунтом власника. Sift повторно перевіряє розмір групи перед кожним аналізом. /disablegroup вимикає доступ.');
+    await reply('Групу підключено. Учасники можуть надсилати посилання; ліміт 30 аналізів за хвилину спільний з акаунтом власника. B4Bill повторно перевіряє розмір групи перед кожним аналізом. /disablegroup вимикає доступ.');
     return;
   }
 
@@ -171,11 +171,11 @@ async function handleMessage(request: Request, message: TelegramMessage, updateI
   let ownerId = '';
   let linkedTelegramId = telegramUserId;
   if (chat.type === 'private') {
-    if (!ownAccount) { await reply('Для перевірки потрібен активний Sift Pro. Увійдіть у Sift → Dashboard → Інтеграції та підключіть Telegram.'); return; }
+    if (!ownAccount) { await reply('Для перевірки потрібен активний B4Bill Pro. Увійдіть у B4Bill → Dashboard → Інтеграції та підключіть Telegram.'); return; }
     ownerId = ownAccount.user_id;
   } else {
     const group = await telegramGroupOwner(chatId);
-    if (!group) { await reply('Ця група ще не підключена. Власник Sift Pro має підключити Telegram у приватному чаті, а потім виконати тут /allowgroup.'); return; }
+    if (!group) { await reply('Ця група ще не підключена. Власник B4Bill Pro має підключити Telegram у приватному чаті, а потім виконати тут /allowgroup.'); return; }
     const linkedOwner = await telegramAccount(group.linked_telegram_user_id);
     if (!linkedOwner || linkedOwner.user_id !== group.owner_user_id) { await revokeTelegramGroup(chatId, group.owner_user_id); await reply('Підключення групи більше неактивне. Власник має заново прив’язати Telegram.'); return; }
     let memberCount: number;
@@ -187,7 +187,7 @@ async function handleMessage(request: Request, message: TelegramMessage, updateI
   }
 
   const access = await linkedProUser(ownerId);
-  if (!access) { await reply('Аналіз через Telegram доступний лише з підтвердженим email та активним Sift Pro. Історію звітів збережено.'); return; }
+  if (!access) { await reply('Аналіз через Telegram доступний лише з підтвердженим email та активним B4Bill Pro. Історію звітів збережено.'); return; }
   let rateLimit;
   try {
     const identities = rateLimitAccountIdentity(request, ownerId);
@@ -207,7 +207,7 @@ async function handleMessage(request: Request, message: TelegramMessage, updateI
     reportText = formatTelegramReport({ ...result, id: reportId });
   } catch (error) {
     const errorMessage = error instanceof AnalyzerError ? error.message : 'Не вдалося завершити аналіз. Спробуйте ще раз.';
-    reportText = `Sift не сформував звіт. ${errorMessage}`;
+    reportText = `B4Bill не сформував звіт. ${errorMessage}`;
   }
   await reply(reportText);
 }

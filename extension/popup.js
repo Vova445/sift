@@ -47,7 +47,7 @@
         return;
       }
       if (url.hostname === 'sift-app.sift-vova445.workers.dev') {
-        siteTitle.textContent = 'Ви вже у Sift';
+        siteTitle.textContent = 'Ви вже у B4Bill';
         siteStatus.textContent = 'Поверніться на сторінку, де збираєтеся платити.';
         return;
       }
@@ -97,7 +97,7 @@
       });
       siteStatus.textContent = 'Дозвіл увімкнено лише для цього сайту. Форми не читаються.';
       enableButton.textContent = 'Детектор увімкнено ✓';
-      showFeedback('На checkout-сторінці з’явиться підказка Sift.');
+      showFeedback('На checkout-сторінці з’явиться підказка B4Bill.');
     } catch (error) {
       showFeedback(error instanceof Error ? error.message : 'Не вдалося активувати детектор.', true);
       enableButton.disabled = false;

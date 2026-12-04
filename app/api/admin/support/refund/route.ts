@@ -41,7 +41,7 @@ export async function POST(req:Request){
   const signature=sign(`${config.merchantAccount};${reference};${order.amount_uah};UAH`,config.secret);
   let response:Response;
   try{
-    response=await fetch('https://api.wayforpay.com/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({transactionType:'REFUND',merchantAccount:config.merchantAccount,orderReference:reference,amount:order.amount_uah,currency:'UAH',comment:`Sift support: ${reason}`,merchantSignature:signature,apiVersion:1})});
+    response=await fetch('https://api.wayforpay.com/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({transactionType:'REFUND',merchantAccount:config.merchantAccount,orderReference:reference,amount:order.amount_uah,currency:'UAH',comment:`B4Bill support: ${reason}`,merchantSignature:signature,apiVersion:1})});
     if(!response.ok)throw new Error('WayForPay HTTP error');
   }catch{
     await d1().prepare(`UPDATE support_refunds SET status='pending',provider_reason_code='provider_unavailable',updated_at=? WHERE id=?`).bind(new Date().toISOString(),id).run();

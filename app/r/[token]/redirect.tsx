@@ -14,10 +14,10 @@ export default function ReferralRedirect({token}:{token:string}){
   },[destination]);
 
   return <main className="siftReferralRedirect" aria-live="polite">
-    <Link className="siftStatusBrand" href="/" aria-label="S SIFT — на головну"><span>S</span>SIFT</Link>
+    <Link className="siftStatusBrand" href="/" aria-label="S B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link>
     <section className="siftRedirectMessage">
       <span className="siftRedirectSpinner" aria-hidden="true"/>
-      <h1>Перенаправляємо на Sift…</h1>
+      <h1>Перенаправляємо на B4Bill…</h1>
       <p>Зараз відкриється сторінка, де можна прийняти запрошення.</p>
       <Link href={destination}>Продовжити вручну <span aria-hidden="true">↗</span></Link>
     </section>

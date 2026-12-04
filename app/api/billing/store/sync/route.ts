@@ -5,7 +5,7 @@ import { subscriptionFor } from '../../../../../lib/wayforpay';
 
 export async function POST(req: Request) {
   const user = await currentUser(req);
-  if (!user) return Response.json({ error: 'Увійдіть у Sift, щоб синхронізувати підписку.' }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
+  if (!user) return Response.json({ error: 'Увійдіть у B4Bill, щоб синхронізувати підписку.' }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
   try {
     const store = await syncRevenueCatCustomer(user.id);
     const [access, subscription] = await Promise.all([accessFor(user.id), subscriptionFor(user.id)]);

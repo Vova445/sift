@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import type {ReactNode} from 'react';
 
 export const metadata:Metadata={
-  title:'Відновлення доступу — Sift',
+  title:'Відновлення доступу — B4Bill',
   alternates:{canonical:'/forgot-password'},
   robots:{index:false,follow:false,googleBot:{index:false,follow:false}},
 };

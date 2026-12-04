@@ -20,11 +20,11 @@ export async function POST(req: Request) {
   let orderReference = '';
   try {
     const user = await currentUser(req);
-    if (!user) return Response.json({ error: 'Увійдіть у Sift, щоб продовжити оплату.' }, { status: 401 });
+    if (!user) return Response.json({ error: 'Увійдіть у B4Bill, щоб продовжити оплату.' }, { status: 401 });
     if (!user.emailVerified) return Response.json({ error: 'Підтвердіть email перед оплатою.' }, { status: 403 });
     const config = wayForPayConfig(), testMode = config.mode === 'sandbox', appUrl = canonicalAppUrl(config.appBaseUrl, testMode);
     if (!appUrl) return Response.json({ error: 'Платежі тимчасово недоступні: серверний APP_BASE_URL не налаштовано коректно.' }, { status: 503 });
-    if (!sameOriginBillingRequest(req, appUrl)) return Response.json({ error: 'Запит оплати має надійти з офіційного сайту Sift.' }, { status: 403 });
+    if (!sameOriginBillingRequest(req, appUrl)) return Response.json({ error: 'Запит оплати має надійти з офіційного сайту B4Bill.' }, { status: 403 });
     let body: { plan?: unknown; legalConsent?: unknown; analyticsSessionId?: unknown };
     try { body = await req.json() as typeof body; } catch { return Response.json({ error: 'Некоректний запит.' }, { status: 400 }); }
     const legalConsent = checkoutLegalConsent(body.legalConsent);
@@ -63,7 +63,7 @@ export async function POST(req: Request) {
     }
     await recordFunnelEventSafely(body.analyticsSessionId, 'paywall');
 
-    const productLabel = reservedRewardId ? 'Sift Pro — 50% off first payment' : details.label;
+    const productLabel = reservedRewardId ? 'B4Bill Pro — 50% off first payment' : details.label;
     const fields = { merchantAccount: config.merchantAccount, merchantDomainName: domain, orderReference, orderDate, amount, currency: 'UAH', productName: [productLabel], productCount: [1], productPrice: [amount] };
     const form = { ...fields, merchantAuthType: 'SimpleSignature', merchantTransactionSecureType: 'AUTO', merchantSignature: purchaseSignature(fields), paymentSystems: 'card;googlePay;applePay', apiVersion: 1, language: 'EN', returnUrl: descriptor.returnUrl, serviceUrl: descriptor.serviceUrl, orderTimeout: 3600, alternativeAmount: amountUsd, alternativeCurrency: 'USD', clientAccountId: user.id, ...(plan === 'pro' ? { regularMode: 'monthly', regularBehavior: 'preset', regularAmount: details.uah, dateNext: wayForPayDate(addCalendarMonth(new Date())), regularOn: 1 } : {}) };
     return Response.json({ action: 'https://secure.wayforpay.com/pay', fields: form, orderReference, plan, price: { uah: amount, usd: amountUsd, originalUah: details.uah, discountPercent: reservedRewardId ? 50 : 0 }, rewardApplied: Boolean(reservedRewardId), testMode });

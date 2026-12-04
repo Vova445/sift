@@ -7,7 +7,7 @@ async function proUser(req: Request) {
   const user = await currentUser(req);
   if (!user) return { error: Response.json({ error: 'Увійдіть в акаунт' }, { status: 401 }) };
   const access = await accessFor(user.id);
-  const denied = await guardFeature(user, 'purchase_planner', { access, message: 'Планувальник покупок доступний у Sift Pro' });
+  const denied = await guardFeature(user, 'purchase_planner', { access, message: 'Планувальник покупок доступний у B4Bill Pro' });
   if (denied) return { error: denied };
   return { user };
 }

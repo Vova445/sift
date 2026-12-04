@@ -8,7 +8,7 @@ function escapeHtml(value: unknown) {
 }
 
 function page(message: string, status: number) {
-  return new Response(`<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Оплата Sift</title><body style="margin:0;background:#f7f8f4;color:#172014;font:16px system-ui;display:grid;min-height:100vh;place-items:center"><main style="max-width:420px;padding:28px;border:1px solid #e4e9df;border-radius:22px;background:#fff"><b style="font-size:20px">Оплата Sift</b><p style="line-height:1.6;color:#697365">${escapeHtml(message)}</p></main></body></html>`, {
+  return new Response(`<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Оплата B4Bill</title><body style="margin:0;background:#f7f8f4;color:#172014;font:16px system-ui;display:grid;min-height:100vh;place-items:center"><main style="max-width:420px;padding:28px;border:1px solid #e4e9df;border-radius:22px;background:#fff"><b style="font-size:20px">Оплата B4Bill</b><p style="line-height:1.6;color:#697365">${escapeHtml(message)}</p></main></body></html>`, {
     status,
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; form-action https://secure.wayforpay.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'" },
   });
@@ -31,14 +31,14 @@ export async function GET(req: Request) {
     }
     const config = wayForPayConfig();
     const appUrl = canonicalAppUrl(config.appBaseUrl, config.mode === 'sandbox');
-    if (!appUrl || !config.merchantAccount || !config.secret || !merchantDomainMatches(config.domain, appUrl)) return page('Оплата тимчасово недоступна. Спробуйте пізніше або зверніться до підтримки Sift.', 503);
+    if (!appUrl || !config.merchantAccount || !config.secret || !merchantDomainMatches(config.domain, appUrl)) return page('Оплата тимчасово недоступна. Спробуйте пізніше або зверніться до підтримки B4Bill.', 503);
 
     const details = planDetails(order.plan);
     const discount = Boolean(order.reward_id);
     const amount = order.amount_uah;
     const amountUsd = discount ? (Number(details.usd) / 2).toFixed(2) : details.usd;
     const orderDate = Math.floor(Date.now() / 1000);
-    const productName = [discount ? 'Sift Pro — знижка 50% на перший платіж' : details.label];
+    const productName = [discount ? 'B4Bill Pro — знижка 50% на перший платіж' : details.label];
     const fields = {
       merchantAccount: config.merchantAccount,
       merchantDomainName: config.domain,
@@ -70,7 +70,7 @@ export async function GET(req: Request) {
       const values = Array.isArray(value) ? value : [value];
       return values.map(item => `<input type="hidden" name="${escapeHtml(Array.isArray(value) ? `${key}[]` : key)}" value="${escapeHtml(item)}">`);
     }).join('');
-    const html = `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Захищена оплата Sift</title></head><body style="margin:0;background:#f7f8f4;color:#172014;font:16px system-ui;display:grid;min-height:100vh;place-items:center"><main style="max-width:420px;padding:28px;border:1px solid #e4e9df;border-radius:22px;background:#fff"><b style="font-size:20px">Переходимо до захищеної оплати</b><p style="line-height:1.6;color:#697365">WayForPay покаже доступні способи оплати, зокрема Apple Pay або Google Pay, якщо вони доступні на пристрої та для магазину.</p><form id="payment" method="post" action="https://secure.wayforpay.com/pay">${inputs}<button type="submit" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#b9f353;color:#172014;font-weight:800">Продовжити до WayForPay</button></form><noscript><p>Натисніть кнопку, щоб перейти до WayForPay.</p></noscript></main><script>document.getElementById('payment').submit()</script></body></html>`;
+    const html = `<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Захищена оплата B4Bill</title></head><body style="margin:0;background:#f7f8f4;color:#172014;font:16px system-ui;display:grid;min-height:100vh;place-items:center"><main style="max-width:420px;padding:28px;border:1px solid #e4e9df;border-radius:22px;background:#fff"><b style="font-size:20px">Переходимо до захищеної оплати</b><p style="line-height:1.6;color:#697365">WayForPay покаже доступні способи оплати, зокрема Apple Pay або Google Pay, якщо вони доступні на пристрої та для магазину.</p><form id="payment" method="post" action="https://secure.wayforpay.com/pay">${inputs}<button type="submit" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#b9f353;color:#172014;font-weight:800">Продовжити до WayForPay</button></form><noscript><p>Натисніть кнопку, щоб перейти до WayForPay.</p></noscript></main><script>document.getElementById('payment').submit()</script></body></html>`;
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store, max-age=0', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; form-action https://secure.wayforpay.com; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'" } });
   } catch {
     console.error('[wayforpay:mobile-continue] failed to prepare browser payment');

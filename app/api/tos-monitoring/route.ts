@@ -10,7 +10,7 @@ async function authorize(request: Request) {
   const user = await currentUser(request);
   if (!user) return { response: Response.json({ error: 'Увійдіть в акаунт' }, { status: 401 }) };
   const access = await accessFor(user.id);
-  const denied = await guardFeature(user, 'purchase_planner', { access, message: 'Моніторинг змін доступний у Sift Pro' });
+  const denied = await guardFeature(user, 'purchase_planner', { access, message: 'Моніторинг змін доступний у B4Bill Pro' });
   if (denied) return { response: denied };
   if (!await featureFlagEnabled('tos_monitoring')) return { response: Response.json({ error: 'Моніторинг тимчасово вимкнений.' }, { status: 503 }) };
   return { user };

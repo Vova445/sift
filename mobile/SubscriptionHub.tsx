@@ -256,7 +256,7 @@ export default function SubscriptionHub({ locale, onScan, onLogin, visible, user
   }
   function confirmAction(kind: 'cancel' | 'delete', item: LocalSubscription) {
     const deleting = kind === 'delete';
-    presentDialog(deleting ? 'Видалити запис?' : 'Позначити підписку скасованою?', deleting ? `${item.name}\n\nЗапис буде видалено з локального списку.` : `${item.name}\n\nЗапис залишиться у списку зі статусом «Скасована». Це змінює позначку в Sift, але не скасовує оплату у самого сервісу.`, [
+    presentDialog(deleting ? 'Видалити запис?' : 'Позначити підписку скасованою?', deleting ? `${item.name}\n\nЗапис буде видалено з локального списку.` : `${item.name}\n\nЗапис залишиться у списку зі статусом «Скасована». Це змінює позначку в B4Bill, але не скасовує оплату у самого сервісу.`, [
       { text: 'Назад', style: 'cancel' },
       { text: deleting ? 'Видалити' : 'Позначити скасованою', style: 'destructive', onPress: () => {
         const deleted = deleting && userId ? [...new Set([...deletedClientIds, item.clientId])] : deletedClientIds;
@@ -266,7 +266,7 @@ export default function SubscriptionHub({ locale, onScan, onLogin, visible, user
   }
   function cancel(item: LocalSubscription) { confirmAction('cancel', item); }
   function remove(item: LocalSubscription) { confirmAction('delete', item); }
-  async function share() { const text = items.map(item => `${item.name} · ${money(item.amount, item.currency, locale)} / ${cycleLabels[item.cycle]} · ${item.status === 'active' ? `активна, наступне списання ${formatDate(item.nextDate, locale)}` : item.status === 'paused' ? 'на паузі' : 'скасована'}`).join('\n'); try { await Share.share({ title: 'Мої підписки у Sift', message: text || 'Мій список підписок у Sift поки порожній.' }); } catch { /* Sharing is optional. */ } }
+  async function share() { const text = items.map(item => `${item.name} · ${money(item.amount, item.currency, locale)} / ${cycleLabels[item.cycle]} · ${item.status === 'active' ? `активна, наступне списання ${formatDate(item.nextDate, locale)}` : item.status === 'paused' ? 'на паузі' : 'скасована'}`).join('\n'); try { await Share.share({ title: 'Мої підписки у B4Bill', message: text || 'Мій список підписок у B4Bill поки порожній.' }); } catch { /* Sharing is optional. */ } }
   async function exportList(format: 'json' | 'csv') {
     try {
       let exportItems = items;

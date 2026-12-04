@@ -4,7 +4,7 @@ import {ArrowDown,ArrowLeft,ArrowRight,CheckCircle2,Clock3,Info,ShieldCheck,User
 import {pageMetadata} from '../../../lib/seo';
 import '../domain-index.css';
 
-export const metadata:Metadata=pageMetadata('/domains/methodology','Методологія індексу прозорості умов — Sift','Як Sift зводить найновіші звіти незалежних акаунтів, застосовує поріг публікації та показує обмеження автоматичного аналізу.');
+export const metadata:Metadata=pageMetadata('/domains/methodology','Методологія індексу прозорості умов — B4Bill','Як B4Bill зводить найновіші звіти незалежних акаунтів, застосовує поріг публікації та показує обмеження автоматичного аналізу.');
 
 const sections=[
   {id:'what-we-measure',label:'Що вимірює індекс'},
@@ -17,7 +17,7 @@ const sections=[
 export default function DomainIndexMethodologyPage(){
   return <main className="domainIndexPage">
     <header className="domainIndexNav">
-      <Link href="/" className="domainIndexBrand"><span>S</span>SIFT</Link>
+      <Link href="/" className="domainIndexBrand"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link>
       <nav aria-label="Основна навігація"><Link href="/domains">Індекс доменів <ArrowRight aria-hidden="true"/></Link><Link href="/">На головну <ArrowLeft aria-hidden="true"/></Link></nav>
     </header>
     <div className="domainMethodLayout">
@@ -27,12 +27,12 @@ export default function DomainIndexMethodologyPage(){
       </nav>
       <article className="domainMethodology">
         <small className="domainMethodEyebrow">ВІДКРИТА МЕТОДОЛОГІЯ · ОНОВЛЕНО 2026</small>
-        <h1>Як читати<br/><em>індекс Sift</em></h1>
-        <p className="domainMethodLead">Індекс підсумовує, які важливі умови Sift зміг знайти у доступних сторінках сервісу. Він описує повноту знайденої інформації, а не чесність, законність чи якість компанії.</p>
+        <h1>Як читати<br/><em>індекс B4Bill</em></h1>
+        <p className="domainMethodLead">Індекс підсумовує, які важливі умови B4Bill зміг знайти у доступних сторінках сервісу. Він описує повноту знайденої інформації, а не чесність, законність чи якість компанії.</p>
 
         <section id="what-we-measure" aria-labelledby="method-what-title">
           <h2 id="method-what-title"><span className="domainMethodSectionIcon"><CheckCircle2 aria-hidden="true"/></span><span><small>01 / ПОКАЗНИК</small>Що вимірює індекс</span></h2>
-          <p>Для кожного домену Sift зводить оцінки повноти умов від незалежних акаунтів. У звіті перевіряються ціна, автопродовження, скасування, повернення, пробний період, штрафні та неповоротні платежі. Середнє значення Clarity Score показує, наскільки повними були доступні дані у цих звітах.</p>
+          <p>Для кожного домену B4Bill зводить оцінки повноти умов від незалежних акаунтів. У звіті перевіряються ціна, автопродовження, скасування, повернення, пробний період, штрафні та неповоротні платежі. Середнє значення Clarity Score показує, наскільки повними були доступні дані у цих звітах.</p>
           <div className="domainMethodCallout domainMethodCallout--neutral"><Info aria-hidden="true"/><p><b>Це не рейтинг чесності.</b> Високий бал не підтверджує вигідність пропозиції, а низький не доводить порушення. Перевірте конкретні умови й першоджерела перед оплатою.</p></div>
         </section>
 
@@ -64,15 +64,15 @@ export default function DomainIndexMethodologyPage(){
 
         <section id="analysis-limits" aria-labelledby="method-limits-title">
           <h2 id="method-limits-title"><span className="domainMethodSectionIcon"><ShieldCheck aria-hidden="true"/></span><span><small>04 / ОБМЕЖЕННЯ</small>Межі автоматичного аналізу</span></h2>
-          <p>Sift аналізує текст, доступний під час перевірки. Він може не побачити умови, які завантажуються JavaScript, залежать від країни, акаунта чи вибраного плану, або приховані за входом. Ціни, валюти й правила можуть змінитися після перевірки.</p>
+          <p>B4Bill аналізує текст, доступний під час перевірки. Він може не побачити умови, які завантажуються JavaScript, залежать від країни, акаунта чи вибраного плану, або приховані за входом. Ціни, валюти й правила можуть змінитися після перевірки.</p>
           <div className="domainMethodCallout domainMethodCallout--warning"><Info aria-hidden="true"/><p><b>«Не знайдено» не означає «відсутнє».</b> Автоматичний аналіз може помилятися або пропускати текст. Перейдіть до першоджерела й звірте умови для власної пропозиції. Індекс не є юридичною порадою.</p></div>
         </section>
 
         <section id="corrections" aria-labelledby="method-corrections-title">
           <h2 id="method-corrections-title"><span className="domainMethodSectionIcon"><ShieldCheck aria-hidden="true"/></span><span><small>05 / ЗВОРОТНИЙ ЗВ’ЯЗОК</small>Відповідь і виправлення</span></h2>
-          <p>Представник сервісу може надіслати уточнення з посиланням на офіційне джерело. Команда Sift перевіряє повноваження заявника й матеріали вручну. Опублікована відповідь позначається окремо та не змінює агрегований Score автоматично.</p>
+          <p>Представник сервісу може надіслати уточнення з посиланням на офіційне джерело. Команда B4Bill перевіряє повноваження заявника й матеріали вручну. Опублікована відповідь позначається окремо та не змінює агрегований Score автоматично.</p>
           <p>Участь користувачів в індексі добровільна й вимкнена за замовчуванням. Її можна відкликати в Dashboard; тоді внесок акаунта видаляється з індексу. Публічно не показуються email, повна адреса сторінки, цитати чи текст звіту.</p>
-          <div className="domainMethodLinks"><Link href="/domains/respond">Подати уточнення від представника <ArrowRight aria-hidden="true"/></Link><Link href="/privacy">Як Sift обробляє дані <ArrowRight aria-hidden="true"/></Link></div>
+          <div className="domainMethodLinks"><Link href="/domains/respond">Подати уточнення від представника <ArrowRight aria-hidden="true"/></Link><Link href="/privacy">Як B4Bill обробляє дані <ArrowRight aria-hidden="true"/></Link></div>
         </section>
 
         <footer className="domainMethodEndnote"><Info aria-hidden="true"/><p>Методологія пояснює поточні правила агрегування. Умови конкретної покупки завжди звіряйте на сайті продавця.</p></footer>

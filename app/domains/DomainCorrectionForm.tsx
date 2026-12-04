@@ -74,7 +74,7 @@ export default function DomainCorrectionForm({domain,initialOpen=false}:{domain?
         return;
       }
       formElement.reset();setReply('');setFieldErrors({});
-      setSuccessMessage('Звернення на модерації. Публікація не автоматична: команда Sift спочатку перевірить повноваження та надані докази.');
+      setSuccessMessage('Звернення на модерації. Публікація не автоматична: команда B4Bill спочатку перевірить повноваження та надані докази.');
     }catch(reason){setError(reason instanceof Error?reason.message:'Не вдалося надіслати звернення. Спробуйте пізніше.')}
     finally{setBusy(false)}
   }
@@ -84,7 +84,7 @@ export default function DomainCorrectionForm({domain,initialOpen=false}:{domain?
   return <details className="domainCorrection" open={initialOpen}>
     <summary><span><Send aria-hidden="true"/>Ви представляєте цей сервіс? Подайте відповідь або виправлення</span><ArrowRight aria-hidden="true"/></summary>
     <form onSubmit={submit} noValidate>
-      <p>Звернення перевірить команда Sift. Публікація не відбувається автоматично: відповідь з’явиться на сторінці лише після модерації. Контактні дані зберігаються до 180 днів згідно з <Link href="/privacy">Політикою приватності</Link>.</p>
+      <p>Звернення перевірить команда B4Bill. Публікація не відбувається автоматично: відповідь з’явиться на сторінці лише після модерації. Контактні дані зберігаються до 180 днів згідно з <Link href="/privacy">Політикою приватності</Link>.</p>
       <div className="domainCorrectionFields">
         {!domain&&<label className="domainCorrectionWide">Домен сервісу<input name="domain" type="text" autoComplete="url" maxLength={253} required placeholder="example.com" aria-invalid={Boolean(fieldErrors.domain)} aria-describedby={fieldErrors.domain?'correction-domain-error':undefined} onChange={()=>clearFieldError('domain')}/>{fieldError('domain')}</label>}
         <label>Ваше ім’я<input name="contactName" autoComplete="name" maxLength={100} required aria-invalid={Boolean(fieldErrors.contactName)} aria-describedby={fieldErrors.contactName?'correction-contactName-error':undefined} onChange={()=>clearFieldError('contactName')}/>{fieldError('contactName')}</label>
@@ -96,7 +96,7 @@ export default function DomainCorrectionForm({domain,initialOpen=false}:{domain?
         <label className="domainCorrectionWide">Посилання на офіційне підтвердження <span className="domainCorrectionOptional">Необов’язково</span><input name="evidenceUrl" type="url" maxLength={500} placeholder="https://example.com/terms" aria-invalid={Boolean(fieldErrors.evidenceUrl)} aria-describedby={fieldErrors.evidenceUrl?'correction-evidenceUrl-error':undefined} onChange={()=>clearFieldError('evidenceUrl')}/>{fieldError('evidenceUrl')}</label>
         <label className="domainCorrectionAttestation"><input type="checkbox" name="ownerAttests" required aria-invalid={Boolean(fieldErrors.ownerAttests)} aria-describedby={fieldErrors.ownerAttests?'correction-ownerAttests-error':undefined} onChange={()=>clearFieldError('ownerAttests')}/><span>Я уповноважений(-а) представляти цю організацію та підтверджую точність поданих відомостей.{fieldError('ownerAttests')}</span></label>
       </div>
-      <button type="submit" disabled={busy}>{busy?<LoaderCircle className="domainSpin" aria-hidden="true"/>:<Send aria-hidden="true"/>}{busy?'Надсилаємо…':'Надіслати команді Sift'}<ArrowRight aria-hidden="true"/></button>
+      <button type="submit" disabled={busy}>{busy?<LoaderCircle className="domainSpin" aria-hidden="true"/>:<Send aria-hidden="true"/>}{busy?'Надсилаємо…':'Надіслати команді B4Bill'}<ArrowRight aria-hidden="true"/></button>
       {successMessage&&<p className="domainFormSuccess" role="status"><Check aria-hidden="true"/><span><b>Звернення на модерації</b><br/>{successMessage.replace('Звернення на модерації. ','')}</span></p>}
       {error&&<p className="domainFormError" role="alert">{error}</p>}
     </form>

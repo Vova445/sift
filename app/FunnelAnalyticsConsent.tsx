@@ -22,7 +22,7 @@ export default function FunnelAnalyticsConsent(){
   if(!known||!open)return null;
   return <aside className="funnelConsent" aria-label="Налаштування аналітики" aria-live="polite">
     <div className="funnelConsentIcon"><LockKeyhole/></div>
-    <div className="funnelConsentCopy"><b>Допомогти покращити Sift?</b><p>За згодою ми запишемо анонімні етапи користування: візит, аналіз і покупку. Без email, адрес сторінок чи рекламних трекерів. Дані зберігаються до 90 днів.</p><a href="/privacy">Як це працює</a></div>
+    <div className="funnelConsentCopy"><b>Допомогти покращити B4Bill?</b><p>За згодою ми запишемо анонімні етапи користування: візит, аналіз і покупку. Без email, адрес сторінок чи рекламних трекерів. Дані зберігаються до 90 днів.</p><a href="/privacy">Як це працює</a></div>
     <div className="funnelConsentActions"><button className="funnelConsentAllow" onClick={()=>choose('granted')}>Дозволити</button><button className="funnelConsentDeny" onClick={()=>choose('denied')}>Ні, дякую</button></div>
   </aside>;
 }

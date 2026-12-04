@@ -164,7 +164,7 @@ export async function rewardsForUser(userId: string) {
   const items = result.results.map((row) => {
     const metadata = (() => { try { return JSON.parse(row.metadata_json) as { badgeKey?: string } } catch { return {} } })();
     const labels: Record<RewardType, { title: string; description: string }> = {
-      one_credit: { title: 'Кредит One Sift', description: 'Один повний звіт без оплати. Зараховується лише після збереження звіту.' },
+      one_credit: { title: 'Кредит One B4Bill', description: 'Один повний звіт без оплати. Зараховується лише після збереження звіту.' },
       pro_discount_50: { title: '50% на перший платіж Pro', description: 'Знижка автоматично застосовується до першого платежу Pro; наступні списання — за стандартною ціною.' },
       priority_alerts: { title: 'Пріоритетні нагадування', description: 'Email-нагадування з вашого Planner обробляються першими, коли черга заповнена.' },
     };

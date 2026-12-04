@@ -65,7 +65,7 @@ export default function ResetPasswordPage(){
 
   return <main className="verifyPage recoveryPage">
     <section className="verifyCard recoveryCard" aria-labelledby="reset-title">
-      <Link className="verifyBrand" href="/" aria-label="Sift — на головну"><span><ScanSearch size={18}/></span>SIFT</Link>
+      <Link className="verifyBrand" href="/" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link>
       <small className="verifyEyebrow">ЗАХИСТ АКАУНТА</small>
       <h1 id="reset-title">{done?'Пароль оновлено':'Створіть новий пароль'}</h1>
       <p className="recoveryLead">{done?'Інші активні сесії завершено. Увійдіть із новим паролем.':'Оберіть пароль щонайменше з 8 символів. Після зміни пароля всі інші сесії буде завершено.'}</p>

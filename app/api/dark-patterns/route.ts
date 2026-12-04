@@ -53,9 +53,9 @@ export async function POST(request:Request){
   let requestScanId='',requestHash='',estimatedInput=0;
   try{
     const origin=request.headers.get('origin');
-    if(origin&&origin!==new URL(request.url).origin)return Response.json({error:'Запит має надійти з Sift.'},{status:403,headers:{'Cache-Control':'no-store'}});
+    if(origin&&origin!==new URL(request.url).origin)return Response.json({error:'Запит має надійти з B4Bill.'},{status:403,headers:{'Cache-Control':'no-store'}});
     const user=await currentUser(request);
-    if(!user)return Response.json({error:'Увійдіть у Sift, щоб перевірити скриншот.'},{status:401,headers:{'Cache-Control':'no-store'}});
+    if(!user)return Response.json({error:'Увійдіть у B4Bill, щоб перевірити скриншот.'},{status:401,headers:{'Cache-Control':'no-store'}});
     if(!user.emailVerified)return Response.json({error:'Підтвердіть email перед використанням AI-функцій.'},{status:403,headers:{'Cache-Control':'no-store'}});
     userId=user.id;
 
@@ -115,7 +115,7 @@ export async function POST(request:Request){
     if(!findings)return Response.json({error:'AI повернув нечитабельний результат. Спробуйте ще раз.'},{status:502,headers:{'Cache-Control':'no-store'}});
     const quota=await runtime().DB.prepare(`SELECT request_count FROM dark_pattern_usage WHERE user_id=? AND day=?`).bind(user.id,new Date().toISOString().slice(0,10)).first<{request_count:number}>();
     quotaDay=null;
-    return Response.json({findings,image:{width:image.width,height:image.height},supportedPatterns:Object.keys(DARK_PATTERN_CATEGORIES),dailyLimit,dailyUsed:quota?.request_count||dailyLimit,privacy:'Скриншот аналізується в пам’яті та не зберігається у Sift.'},{headers:{'Cache-Control':'no-store'}});
+    return Response.json({findings,image:{width:image.width,height:image.height},supportedPatterns:Object.keys(DARK_PATTERN_CATEGORIES),dailyLimit,dailyUsed:quota?.request_count||dailyLimit,privacy:'Скриншот аналізується в пам’яті та не зберігається у B4Bill.'},{headers:{'Cache-Control':'no-store'}});
   }catch(error){
     if(reservation&&userId&&providerCalled&&requestScanId&&requestHash){
       try{await finishAiCall({reservation,scanId:requestScanId,userId,sourceHash:requestHash,inputTokens:estimatedInput||1,outputTokens:0,status:'failed',model:DARK_PATTERN_MODEL});reservation=null}catch{/* Keep the budget reservation if usage could not be recorded. */}

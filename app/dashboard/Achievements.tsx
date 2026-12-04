@@ -147,7 +147,7 @@ export default function Achievements() {
   const selectedEarned = Boolean(selectedBadge?.earnedAt);
 
   return <section id="achievements" className="achievementCollection" aria-labelledby="achievement-title">
-    <header className="achievementHeading"><div><small>РОЗУМНІ ПОКУПКИ</small><h2 id="achievement-title">Ваші досягнення</h2><p>Нагороди видаються за збережені перевірки та підтверджені дії у Sift.</p></div>
+    <header className="achievementHeading"><div><small>РОЗУМНІ ПОКУПКИ</small><h2 id="achievement-title">Ваші досягнення</h2><p>Нагороди видаються за збережені перевірки та підтверджені дії у B4Bill.</p></div>
       {collection && <div className="achievementStreak"><span><Flame aria-hidden="true"/></span><div><small>НАЙКРАЩА СЕРІЯ</small><b>{collection.longestStreak} <em>{collection.longestStreak === 1 ? 'день' : collection.longestStreak >= 2 && collection.longestStreak <= 4 ? 'дні' : 'днів'}</em></b></div></div>}
     </header>
     {error && !collection && <p className="achievementError" role="status">{error}</p>}
@@ -180,8 +180,8 @@ export default function Achievements() {
       })}
       {!collection && !error && Array.from({ length: 8 }, (_, item) => <div className="achievementCard achievementSkeleton" key={item} aria-hidden="true"/>)}
     </div>
-    <div className="achievementReferral"><div className="achievementReferralCopy"><small>ПОДІЛІТЬСЯ SIFT</small><b>Запросіть друга</b><p>Запрошення підтверджується, коли друг створить акаунт і верифікує email.</p>{referralNotice&&<span role="status">{referralNotice}</span>}{referralUrl&&<input aria-label="Ваше реферальне посилання" value={referralUrl} readOnly onFocus={(event)=>event.currentTarget.select()}/>}</div><div className="achievementReferralCount" aria-label={`${collection?.confirmedReferrals || 0} підтверджених запрошень`}><b>{collection?.confirmedReferrals || 0}</b><span>ПІДТВЕРДЖЕНО</span><small>запрошень</small></div><button type="button" onClick={()=>void inviteFriend()} disabled={referralBusy}>{referralBusy?'Готуємо…':referralUrl?<><Copy aria-hidden="true"/>Скопіювати посилання</>:'Створити посилання'}</button></div>
-    <p className="achievementNote">Точки показують дні з успішною перевіркою (UTC). Серія та досягнення рахуються з серверних подій; Sift не відстежує, чи ви фактично купили товар.</p>
+    <div className="achievementReferral"><div className="achievementReferralCopy"><small>ПОДІЛІТЬСЯ B4Bill</small><b>Запросіть друга</b><p>Запрошення підтверджується, коли друг створить акаунт і верифікує email.</p>{referralNotice&&<span role="status">{referralNotice}</span>}{referralUrl&&<input aria-label="Ваше реферальне посилання" value={referralUrl} readOnly onFocus={(event)=>event.currentTarget.select()}/>}</div><div className="achievementReferralCount" aria-label={`${collection?.confirmedReferrals || 0} підтверджених запрошень`}><b>{collection?.confirmedReferrals || 0}</b><span>ПІДТВЕРДЖЕНО</span><small>запрошень</small></div><button type="button" onClick={()=>void inviteFriend()} disabled={referralBusy}>{referralBusy?'Готуємо…':referralUrl?<><Copy aria-hidden="true"/>Скопіювати посилання</>:'Створити посилання'}</button></div>
+    <p className="achievementNote">Точки показують дні з успішною перевіркою (UTC). Серія та досягнення рахуються з серверних подій; B4Bill не відстежує, чи ви фактично купили товар.</p>
 
     {currentToast && <div className="achievementToast" role="status" aria-live="polite" aria-atomic="true" key={currentToast.toastId}>
       <span className="achievementToastIcon"><ToastIcon aria-hidden="true"/></span><span><small>НОВЕ ДОСЯГНЕННЯ</small><b>{currentToast.title}</b><span>Відзнаку додано до вашої колекції.</span></span>

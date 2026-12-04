@@ -1,9 +1,9 @@
 import type {Metadata} from 'next';
 
 export const SITE_URL='https://sift-app.sift-vova445.workers.dev';
-export const SITE_NAME='Sift';
+export const SITE_NAME='B4Bill';
 export const OG_IMAGE='/og-image.png';
-export const OG_IMAGE_ALT='Sift допомагає перевірити ціну, автопродовження та повернення перед оплатою.';
+export const OG_IMAGE_ALT='B4Bill допомагає перевірити ціну, автопродовження та повернення перед оплатою.';
 export const SEO_CONTENT_UPDATED_AT='2026-11-03T00:00:00.000Z';
 
 export const SITEMAP_ROUTES=[
@@ -38,10 +38,10 @@ export const STRUCTURED_DATA={
       brand:{'@type':'Brand',name:SITE_NAME},
       logo:{
         '@type':'ImageObject',
-        url:absoluteSiteUrl('/sift-logo.png'),
-        contentUrl:absoluteSiteUrl('/sift-logo.png'),
-        width:512,
-        height:512,
+      url:absoluteSiteUrl('/b4bill-logo.png'),
+      contentUrl:absoluteSiteUrl('/b4bill-logo.png'),
+        width:1312,
+        height:1199,
       },
     },
     {
@@ -49,7 +49,7 @@ export const STRUCTURED_DATA={
       '@id':absoluteSiteUrl('/#website'),
       url:SITE_URL,
       name:SITE_NAME,
-      alternateName:'Sift — know before you pay',
+      alternateName:'B4Bill — know before you pay',
       description:'Перевірте ціну, автопродовження, повернення та умови скасування перед оплатою.',
       inLanguage:'uk-UA',
       publisher:{'@id':absoluteSiteUrl('/#organization')},

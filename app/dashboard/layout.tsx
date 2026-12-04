@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import type {ReactNode} from 'react';
 
 export const metadata:Metadata={
-  title:'Dashboard — Sift',
+  title:'Dashboard — B4Bill',
   alternates:{canonical:'/dashboard'},
   robots:{index:false,follow:false,googleBot:{index:false,follow:false}},
 };

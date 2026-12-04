@@ -32,7 +32,7 @@ export default function RealCostTimeline({report}:Props){
 
   return <section className="realCostCard" aria-labelledby={`${id}-title`}>
     <header className="realCostHeader">
-      <div><small>12-МІСЯЧНИЙ ПРОГНОЗ</small><h3 id={`${id}-title`}>Часова шкала реальної вартості</h3><p>За умовами, які Sift підтвердив у цьому звіті.</p></div>
+      <div><small>12-МІСЯЧНИЙ ПРОГНОЗ</small><h3 id={`${id}-title`}>Часова шкала реальної вартості</h3><p>За умовами, які B4Bill підтвердив у цьому звіті.</p></div>
       {timeline.total!==null&&timeline.currency&&<div className="realCostTotal"><small>ПРОГНОЗ ПЛАТЕЖІВ</small><b>{formatMoney(timeline.total,timeline.currency)}</b><span>за 12 місяців від сьогодні</span></div>}
     </header>
 

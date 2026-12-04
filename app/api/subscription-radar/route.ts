@@ -9,8 +9,8 @@ function sameOrigin(req:Request){const origin=req.headers.get('origin');if(!orig
 
 async function authorize(req:Request){
   const user=await currentUser(req);
-  if(!user)return{response:Response.json({error:'Увійдіть до Sift, щоб налаштувати Subscription Radar.'},{status:401,headers:{'Cache-Control':'no-store'}})};
-  const access=await accessFor(user.id),denied=await guardFeature(user,'purchase_planner',{access,message:'Subscription Radar доступний у Sift Pro'});
+  if(!user)return{response:Response.json({error:'Увійдіть до B4Bill, щоб налаштувати Subscription Radar.'},{status:401,headers:{'Cache-Control':'no-store'}})};
+  const access=await accessFor(user.id),denied=await guardFeature(user,'purchase_planner',{access,message:'Subscription Radar доступний у B4Bill Pro'});
   if(denied)return{response:denied};
   if(!await featureFlagEnabled('subscription_radar'))return{response:Response.json({error:'Subscription Radar тимчасово вимкнений.'},{status:503,headers:{'Cache-Control':'no-store'}})};
   return{user};
