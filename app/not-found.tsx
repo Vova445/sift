@@ -6,7 +6,7 @@ export const metadata:Metadata={title:'Сторінку не знайдено �
 
 export default function NotFound(){
   return <main className="siftStatusPage">
-    <Link className="siftStatusBrand" href="/" aria-label="S B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link>
+    <Link className="siftStatusBrand" href="/" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span></Link>
     <section className="siftStatusCard" aria-labelledby="sift-404-title">
       <small className="siftStatusEyebrow">ПОМИЛКА 404</small>
       <h1 id="sift-404-title">Цієї сторінки немає</h1>

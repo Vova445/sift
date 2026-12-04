@@ -46,7 +46,7 @@ export default function VerifyEmailPage(){
 
   return <main className="verifyPage recoveryPage">
     <section className="verifyCard recoveryCard" aria-labelledby="verify-title">
-      <Link className="verifyBrand" href="/" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link>
+      <Link className="verifyBrand" href="/" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span></Link>
       <div className={`recoveryStateIcon${isDone?' isSuccess':isError?' isError':''}`} aria-hidden="true">{isDone?<CheckCircle2 size={24}/>:isError?<CircleAlert size={24}/>:state==='working'?<LoaderCircle className="recoverySpinner" size={24}/>:<Mail size={23}/>}</div>
       <small className="verifyEyebrow">ПЕРЕВІРКА АДРЕСИ</small>
       <h1 id="verify-title">{isDone?'Email підтверджено':isError?'Посилання не діє':'Підтвердіть свій email'}</h1>

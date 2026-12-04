@@ -81,7 +81,7 @@ export default function ProductTabNavigation() {
   return (
     <>
       <aside className={`productSidebar${isAdmin ? ' hasAdmin' : ''}`} aria-label="Навігація B4Bill">
-        <Link className="productSidebarBrand" href="/"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><b>B4Bill</b></Link>
+        <Link className="productSidebarBrand" href="/"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span></Link>
         <small className="productSidebarLabel">РОЗДІЛИ B4Bill</small>
         <nav className="productSidebarNav">
           {visibleTabs.map(({ key, label, href, Icon }) => <a key={key} href={href} aria-current={activeTab === key ? 'page' : undefined}>

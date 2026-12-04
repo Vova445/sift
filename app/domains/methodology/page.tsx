@@ -17,7 +17,7 @@ const sections=[
 export default function DomainIndexMethodologyPage(){
   return <main className="domainIndexPage">
     <header className="domainIndexNav">
-      <Link href="/" className="domainIndexBrand"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link>
+      <Link href="/" className="domainIndexBrand"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span></Link>
       <nav aria-label="Основна навігація"><Link href="/domains">Індекс доменів <ArrowRight aria-hidden="true"/></Link><Link href="/">На головну <ArrowLeft aria-hidden="true"/></Link></nav>
     </header>
     <div className="domainMethodLayout">

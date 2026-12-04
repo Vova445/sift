@@ -44,7 +44,7 @@ export default function ForgotPasswordPage(){
 
   return <main className="verifyPage recoveryPage">
     <section className="verifyCard recoveryCard" aria-labelledby="forgot-title">
-      <Link className="verifyBrand" href="/" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link>
+      <Link className="verifyBrand" href="/" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span></Link>
       <small className="verifyEyebrow">ВІДНОВЛЕННЯ ДОСТУПУ</small>
       <h1 id="forgot-title">Забули пароль?</h1>
       <p className="recoveryLead">Вкажіть email акаунта, і ми надішлемо одноразове посилання для створення нового пароля.</p>

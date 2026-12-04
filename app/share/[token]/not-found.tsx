@@ -6,7 +6,7 @@ export const metadata:Metadata={title:'Картка недоступна — B4B
 
 export default function PublicVerdictNotFound(){
   return <main className="publicVerdictPage publicVerdictMissing">
-    <header className="publicVerdictNav"><Link href="/" className="publicVerdictBrand" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link><small>ПУБЛІЧНА КАРТКА</small></header>
+    <header className="publicVerdictNav"><Link href="/" className="publicVerdictBrand" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span></Link><small>ПУБЛІЧНА КАРТКА</small></header>
     <section className="publicVerdictMissingCard" aria-labelledby="share-missing-title">
       <span className="publicVerdictMissingMark" aria-hidden="true">×</span>
       <small>ПОСИЛАННЯ НЕДОСТУПНЕ</small>

@@ -122,7 +122,7 @@ export default function IntegrationsPage() {
   const activeKeys = (state.keys || []).filter((key) => !key.revoked_at);
   const isPro = state.plan === 'pro';
   return <main className="integrationPage">
-    <header className="integrationTop"><Link href="/dashboard" className="integrationBack"><ArrowLeft/> Dashboard</Link><Link href="/" className="integrationBrand"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/> B4Bill <small>DEVELOPER</small></Link><span className={`integrationPlan ${state.plan || 'free'}`}>{isPro ? 'B4Bill PRO' : state.plan === 'one' ? 'ONE B4Bill' : 'FREE'}</span></header>
+    <header className="integrationTop"><Link href="/dashboard" className="integrationBack"><ArrowLeft/> Dashboard</Link><Link href="/" className="integrationBrand"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span><small>DEVELOPER</small></Link><span className={`integrationPlan ${state.plan || 'free'}`}>{isPro ? 'B4Bill PRO' : state.plan === 'one' ? 'ONE B4Bill' : 'FREE'}</span></header>
     <div className="integrationWrap">
       <div className="integrationIntro"><small>API & TELEGRAM</small><h1>Зв’яжіть B4Bill зі своїми інструментами.</h1><p>Перевіряйте посилання з Telegram або викликайте API. Кожен звіт зберігається у вашій історії B4Bill.</p></div>
       {(error || message) && <div className={`integrationNotice ${error ? 'error' : ''}`} role={error ? 'alert' : 'status'}>{error || message}<button type="button" aria-label="Закрити повідомлення" onClick={() => { setError(''); setMessage(''); }}><X/></button></div>}

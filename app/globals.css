@@ -27,3 +27,6 @@
 .plans .pro>p{color:#c4c9c3!important}
 .dashui header>span{color:#626a60!important}
 .quick>span{color:#626a60!important}
+
+body .brandWordmark{display:inline-flex;align-items:baseline;font-family:Inter,Arial,sans-serif;font-size:inherit;font-weight:850;letter-spacing:-.065em;line-height:1;white-space:nowrap}body .brandWordmark>span{display:inline;width:auto;height:auto;margin:0;padding:0;background:none;border:0;border-radius:0;place-items:unset;letter-spacing:inherit}body .brandWordmark>span:first-child{color:#07194e}body .brandWordmark>span:last-child{color:#75d900}body .logo>.brandWordmark{width:auto;height:auto;background:none;border-radius:0;color:inherit}
+body .productSidebarBrand .brandWordmark>span:first-child,body .accessGateBrand .brandWordmark>span:first-child{color:#fff}

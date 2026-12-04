@@ -30,7 +30,7 @@ export default async function PublicVerdictPage({params}:Props){
   const {token}=await params,card=await getPublicVerdict(token);
   if(!card)notFound();
   return <main className="publicVerdictPage">
-    <header className="publicVerdictNav"><Link href="/" className="publicVerdictBrand" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link><small>ПУБЛІЧНА КАРТКА</small></header>
+    <header className="publicVerdictNav"><Link href="/" className="publicVerdictBrand" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span></Link><small>ПУБЛІЧНА КАРТКА</small></header>
     <article className="publicVerdictCard" aria-labelledby="public-verdict-title">
       <div className="publicVerdictTop"><span>CLARITY SCORE</span><span>ОБМЕЖЕНІ ДАНІ</span></div>
       <div className="publicVerdictResult">

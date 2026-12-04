@@ -74,7 +74,7 @@ export default function ComparePage(){
   const mobileLabel=(index:number)=>`Пропозиція ${index+1}`;
 
   return <main className="comparePage">
-    <header className="compareTop"><Link href="/" className="compareBrand"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/>B4Bill</Link><Link href="/" className="compareBack"><ArrowLeft/>Головна</Link></header>
+    <header className="compareTop"><Link href="/" className="compareBrand"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span></Link><Link href="/" className="compareBack"><ArrowLeft/>Головна</Link></header>
     <section className="compareIntro"><small>ПОРІВНЯННЯ ПРОПОЗИЦІЙ</small><h1>Дві підписки.<br/><em>Один ясний вибір.</em></h1><p>Перевірте реальні сторінки тарифів поруч: річну регулярну ціну, автопродовження, повернення й можливі штрафи.</p></section>
     <section className="compareTool" aria-labelledby="compare-form-title">
       <div className="compareToolTop"><div><small>01 — ДОДАЙТЕ ДВА ПОСИЛАННЯ</small><h2 id="compare-form-title">Які пропозиції зіставити?</h2></div><span><ScanSearch/>Спише 2 перевірки</span></div>

@@ -35,7 +35,7 @@ export default function AccessGate({variant,compact=false}:{variant:AccessGateVa
   const continueAuth=(mode:'login'|'signup')=>(event:ReactMouseEvent<HTMLAnchorElement>)=>{if(variant!=='space')return;event.preventDefault();const path=`${window.location.pathname}${window.location.search}`;sessionStorage.setItem('sift-auth-next',path);window.location.assign(`/?${mode}=1&next=${encodeURIComponent(path)}`)};
   return <main id={compact?'planner':undefined} className={`accessGateRoot${compact?' isCompact':''}${content.restricted?' isRestricted':''}${content.pro?' isPro':''}`}>
     <section className="accessGateHero"><div className="accessGateHeroInner">
-      <Link className="accessGateBrand" href="/" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><b>B4Bill</b><small>KNOW BEFORE YOU PAY</small></Link>
+      <Link className="accessGateBrand" href="/" aria-label="B4Bill — на головну"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span><small>KNOW BEFORE YOU PAY</small></Link>
       <div className="accessGateCopy"><small className="accessGateEyebrow">{content.eyebrow}</small><h1>{content.title}<br/><em>{content.accent}</em></h1><p>{content.description}</p><div className="accessGatePills">{content.benefits.map(item=><span key={item}><Check aria-hidden="true"/>{item}</span>)}</div></div>
     </div></section>
     <section className="accessGateCard" aria-labelledby="access-gate-title">

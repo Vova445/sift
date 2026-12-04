@@ -69,7 +69,7 @@ const contents = [
 
 export default function ApiDocsPage() {
   return <main className="apiDocsPage">
-    <header className="apiDocsTop"><Link href="/dashboard/integrations"><ArrowLeft aria-hidden="true"/> Інтеграції</Link><Link href="/" className="apiDocsBrand"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/> B4Bill <small>API</small></Link><a href="/api/v1/openapi.json">OpenAPI JSON <ExternalLink aria-hidden="true"/></a></header>
+    <header className="apiDocsTop"><Link href="/dashboard/integrations"><ArrowLeft aria-hidden="true"/> Інтеграції</Link><Link href="/" className="apiDocsBrand"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span><small>API</small></Link><a href="/api/v1/openapi.json">OpenAPI JSON <ExternalLink aria-hidden="true"/></a></header>
     <div className="apiDocsLayout">
       <aside className="apiDocsToc"><small>ЗМІСТ</small><nav aria-label="Зміст API документації">{contents.map(([id, label], index) => <a key={id} href={`#${id}`}><span>0{index + 1}</span>{label}</a>)}</nav><a className="apiDocsTocOpenApi" href="/api/v1/openapi.json">OpenAPI 3.1 <ExternalLink aria-hidden="true"/></a></aside>
       <div className="apiDocsWrap">

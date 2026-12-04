@@ -131,7 +131,7 @@ export default function SharedSpacePage() {
   }
 
   return <main className="spacePage">
-    <header className="spaceTop"><Link href="/dashboard" className="spaceBack"><ArrowLeft/> Dashboard</Link><Link className="spaceBrand" href="/"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/> B4Bill</Link><div className="spaceTopActions"><Link href="/">Головна</Link><button type="button" onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); location.assign('/'); }}><LogOut/>Вийти</button></div></header>
+    <header className="spaceTop"><Link href="/dashboard" className="spaceBack"><ArrowLeft/> Dashboard</Link><Link className="spaceBrand" href="/"><img className="brandSymbol" src="/b4bill-logo.png" alt=""/><span className="brandWordmark"><span>B4</span><span>Bill</span></span></Link><div className="spaceTopActions"><Link href="/">Головна</Link><button type="button" onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); location.assign('/'); }}><LogOut/>Вийти</button></div></header>
     <div className="spaceWrap">
       <section className="spaceHero"><div><span className="spaceEyebrow"><UsersRound/> SHARED SPACE</span><h1>Ваші підписки.<br/><em>Спільна ясність.</em></h1><p>Календар списань і список сервісів, де видно ціну, дату та відповідального.</p></div><div className="spaceHeroNote"><ShieldCheck/><span>Доступ до простору перевіряє сервер для кожної дії.</span></div></section>
       {error && <div className="spaceAlert" role="alert"><span>{error}</span><button type="button" aria-label="Закрити повідомлення" onClick={() => setError('')}><X/></button></div>}
