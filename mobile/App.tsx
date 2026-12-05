@@ -16,6 +16,7 @@ import RecurringInsights from './RecurringInsights';
 import CustomDialog from './CustomDialog';
 import { overviewSourceStyles } from './overviewSourceStyles';
 import { presentDialog, registerDialogPresenter, type DialogRequest } from './dialogs';
+import b4billLockup from './assets/b4bill-lockup.png';
 
 type Finding = { title: string; summary: string; evidence?: string; sourceUrl?: string; severity?: 'good' | 'medium' | 'high'; confidence?: 'high' | 'medium' | 'low' };
 type Report = { id: string; url: string; host: string; title: string; score: number; prices: string[]; findings: Finding[]; unknowns?: Finding[]; verdict: string; wordCount?: number; checkedAt?: string; lockedCount?: number; decision?: 'buy' | 'wait' | 'close' };
@@ -649,7 +650,7 @@ export default function App() {
 
   return <SafeAreaView style={s.safe}>
     <StatusBar hidden barStyle="dark-content" backgroundColor={colors.paper} />
-    <View style={s.topbar}><Image source={require('./assets/b4bill-lockup.png')} style={s.brandLockupImage} resizeMode="contain"/><View style={s.topbarActions}><Pressable onPress={() => setTab('pro')} style={s.headerPlan} accessibilityRole="button" accessibilityLabel="Відкрити сторінку B4Bill Pro"><View style={s.headerPlanDot}/><Text style={s.headerPlanText}>{access?.plan === 'pro' ? 'PRO' : 'B4Bill PRO'}</Text><ArrowUpRight size={11} color="#587d2b"/></Pressable><Pressable onPress={() => setTab('settings')} style={s.avatar} accessibilityLabel="Відкрити акаунт"><UserRound size={18} color={colors.ink} strokeWidth={2.2}/></Pressable></View></View>
+    <View style={s.topbar}><Image source={b4billLockup} style={s.brandLockupImage} resizeMode="contain"/><View style={s.topbarActions}><Pressable onPress={() => setTab('pro')} style={s.headerPlan} accessibilityRole="button" accessibilityLabel="Відкрити сторінку B4Bill Pro"><View style={s.headerPlanDot}/><Text style={s.headerPlanText}>{access?.plan === 'pro' ? 'PRO' : 'B4Bill PRO'}</Text><ArrowUpRight size={11} color="#587d2b"/></Pressable><Pressable onPress={() => setTab('settings')} style={s.avatar} accessibilityLabel="Відкрити акаунт"><UserRound size={18} color={colors.ink} strokeWidth={2.2}/></Pressable></View></View>
     <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView key={tab} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" refreshControl={tab === 'history' ? <RefreshControl refreshing={refreshing} onRefresh={() => void refreshHistory()} tintColor="#729d2e"/> : undefined}>
         {tab === 'savings' && <SavingsPanel user={user} data={savings} busy={savingsBusy} error={savingsError} locale={locale} onLogin={() => setTab('settings')} onRetry={() => void loadSavings()} onScan={() => setTab('scan')}/>}

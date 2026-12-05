@@ -14,6 +14,7 @@ type MockConnection = { id: string; countryCode: string; countryName: string; ba
 type Props = { locale: string; defaultCountry: string; onBack: () => void; onInsights: () => void };
 
 const ink = '#172014', muted = '#697365', line = '#e4e9df', green = '#b9f353';
+const MOCK_REFERENCE_NOW = Date.now();
 const dateAfter = (days: number) => { const date = new Date(); date.setDate(date.getDate() + days); return date.toISOString(); };
 function makeFixture(countryCode: string, countryName: string, bank: string, provider: string): MockConnection {
   const currency = mockCurrency(countryCode), now = new Date(), base = currency === 'JPY' || currency === 'KRW' ? 1 : 100;
@@ -75,7 +76,7 @@ export default function MockBankingHub({ locale, defaultCountry, onBack, onInsig
   const activeConnections=connections.filter(row=>row.status==='active');
   const activeAccounts=activeConnections.flatMap(row=>row.accounts||[]);
   const transactions=activeAccounts.flatMap(account=>account.transactions||[]);
-  const recentTransactions=transactions.filter(tx=>tx.direction!=='transfer'&&Date.now()-Date.parse(tx.date)<=30*86_400_000);
+  const recentTransactions=transactions.filter(tx=>tx.direction!=='transfer'&&MOCK_REFERENCE_NOW-Date.parse(tx.date)<=30*86_400_000);
   const spendByCurrency=new Map<string,number>();
   for(const tx of recentTransactions)spendByCurrency.set(tx.currency,(spendByCurrency.get(tx.currency)||0)+tx.amount);
   const recentSpend=spendByCurrency.size===1?money([...spendByCurrency.values()][0]!,[...spendByCurrency.keys()][0]!,locale):spendByCurrency.size>1?`${spendByCurrency.size} валюти`:'—';

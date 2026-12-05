@@ -42,7 +42,7 @@ jobs:
 
       - name: Bundle Android and iOS JavaScript
         working-directory: mobile
-        run: npx expo export --platform android --platform ios --output-dir "$RUNNER_TEMP/sift-mobile-export"
+        run: npx expo export --platform android --platform ios --output-dir ".expo-export"
 
   verify:
     name: verify
