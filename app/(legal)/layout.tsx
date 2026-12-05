@@ -6,7 +6,7 @@ import './legal-reading.css';
 // Legal pages use native document navigation so links work even if client-side routing fails.
 /* eslint @next/next/no-html-link-for-pages: "off" */
 
-const policies=[['/privacy','Приватність'],['/terms','Умови'],['/refund','Повернення']];
+const policies=[['/privacy','Приватність'],['/terms','Умови'],['/refund','Повернення'],['/account-deletion','Видалення акаунта']];
 
 export default function LegalLayout({children}:{children:ReactNode}){
   return <div className="legalSite">
