@@ -13,7 +13,7 @@ import {
 } from '../lib/seo.ts';
 
 test('SEO metadata resolves canonical, Open Graph and Twitter URLs against production origin',()=>{
-  const metadata=pageMetadata('/terms','Умови користування — Sift','Правила Sift.');
+  const metadata=pageMetadata('/terms','Terms of Service — B4Bill','B4Bill account terms.');
   assert.equal(SITE_URL,'https://sift-app.sift-vova445.workers.dev');
   assert.equal(metadata.alternates.canonical,'/terms');
   assert.equal(metadata.openGraph.url,'/terms');
@@ -32,6 +32,7 @@ test('sitemap contains only public, canonical marketing and policy routes',()=>{
     `${SITE_URL}/privacy`,
     `${SITE_URL}/terms`,
     `${SITE_URL}/refund`,
+    `${SITE_URL}/account-deletion`,
     `${SITE_URL}/domains`,
     `${SITE_URL}/domains/methodology`,
   ]);
@@ -53,19 +54,20 @@ test('JSON-LD is valid JSON and describes the site and operator without invented
   assert.equal(data['@context'],'https://schema.org');
   const graph=data['@graph'];
   assert.ok(graph.some((node)=>node['@type']==='Organization'&&node.name==='AVEIron'));
-  assert.ok(graph.some((node)=>node['@type']==='WebSite'&&node.name==='Sift'&&node.inLanguage==='uk-UA'));
+  assert.ok(graph.some((node)=>node['@type']==='WebSite'&&node.name==='B4Bill'&&node.inLanguage==='uk-UA'));
   assert.ok(graph.every((node)=>!Object.hasOwn(node,'aggregateRating')));
   assert.ok(graph.every((node)=>!Object.hasOwn(node,'review')));
-  assert.equal(graph.find((node)=>node['@type']==='Organization').logo.width,512);
+  assert.equal(graph.find((node)=>node['@type']==='Organization').logo.width,1312);
+  assert.equal(graph.find((node)=>node['@type']==='Organization').logo.height,1199);
 });
 
 test('Open Graph and organization images have their declared pixel dimensions',async()=>{
   const og=await readFile(new URL('../public/og-image.png',import.meta.url));
-  const logo=await readFile(new URL('../public/sift-logo.png',import.meta.url));
+  const logo=await readFile(new URL('../public/b4bill-logo.png',import.meta.url));
   assert.equal(og.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(og.readUInt32BE(16),1200);
   assert.equal(og.readUInt32BE(20),630);
   assert.equal(logo.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
-  assert.equal(logo.readUInt32BE(16),512);
-  assert.equal(logo.readUInt32BE(20),512);
+  assert.equal(logo.readUInt32BE(16),1312);
+  assert.equal(logo.readUInt32BE(20),1199);
 });
