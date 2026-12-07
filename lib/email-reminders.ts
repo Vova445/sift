@@ -2,6 +2,7 @@ import {env} from 'cloudflare:workers';
 import {ensureDb,accessFor} from './db';
 import {canonicalAppUrl} from './billing-security.js';
 import {kyivDate,reminderDaysBefore,validUnsubscribeToken} from './email-reminder-policy.js';
+import {ensureRewardsDb} from './rewards';
 
 const encoder=new TextEncoder();
 const RETRY_MS=60*60*1000;
@@ -14,6 +15,7 @@ const htmlEscape=(value:string)=>value.replaceAll('&','&amp;').replaceAll('<','&
 
 export async function ensureEmailReminderDb(){
   await ensureDb();
+  await ensureRewardsDb();
   if(!schemaReady)schemaReady=(async()=>{
     await env.DB.prepare(`CREATE TABLE IF NOT EXISTS email_reminder_preferences(user_id TEXT PRIMARY KEY,enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)),updated_at TEXT NOT NULL)`).run();
     await env.DB.prepare(`CREATE TABLE IF NOT EXISTS email_reminder_unsubscribe_tokens(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL,created_at TEXT NOT NULL,used_at TEXT)`).run();
@@ -70,8 +72,8 @@ async function sendReminder(row:ReminderRow,deliveryId:string,apiKey:string,from
   const dashboard=new URL('/dashboard',app),deadline=new Date(`${row.review_at}T12:00:00.000Z`).toLocaleDateString('uk-UA',{dateStyle:'long',timeZone:'Europe/Kyiv'});
   const title=htmlEscape(row.title),date=htmlEscape(deadline),unsubscribeUrl=htmlEscape(unsubscribe.toString()),dashboardUrl=htmlEscape(dashboard.toString());
   const subjectTitle=row.title.replace(/[\r\n\t]+/g,' ').trim().slice(0,72)||'збережена дата';
-  const subject=`Нагадування Sift: ${subjectTitle}`;
-  const html=`<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#11150f"><p style="font-size:12px;letter-spacing:2px;font-weight:bold">SIFT · PRO PLANNER</p><h1 style="font-size:26px">Наближається ваша важлива дата</h1><p>Ви зберегли нагадування для <strong>${title}</strong>.</p><p>Дата: <strong>${date}</strong>. Перевірте умови продовження, скасування чи повернення на сторінці продавця.</p><p><a href="${dashboardUrl}" style="display:inline-block;background:#b7f55f;color:#11150f;text-decoration:none;padding:14px 18px;border-radius:8px;font-weight:bold">Відкрити Planner</a></p><p style="font-size:12px;color:#697168">Це нагадування створене за датою, яку ви вказали в Sift. Воно не підтверджує умови продавця.</p><p style="font-size:12px"><a href="${unsubscribeUrl}" style="color:#4a44b6">Відписатися від email-нагадувань</a></p></div>`;
+  const subject=`Нагадування B4Bill: ${subjectTitle}`;
+  const html=`<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#11150f"><p style="font-size:12px;letter-spacing:2px;font-weight:bold">B4Bill · PRO PLANNER</p><h1 style="font-size:26px">Наближається ваша важлива дата</h1><p>Ви зберегли нагадування для <strong>${title}</strong>.</p><p>Дата: <strong>${date}</strong>. Перевірте умови продовження, скасування чи повернення на сторінці продавця.</p><p><a href="${dashboardUrl}" style="display:inline-block;background:#b7f55f;color:#11150f;text-decoration:none;padding:14px 18px;border-radius:8px;font-weight:bold">Відкрити Planner</a></p><p style="font-size:12px;color:#697168">Це нагадування створене за датою, яку ви вказали в B4Bill. Воно не підтверджує умови продавця.</p><p style="font-size:12px"><a href="${unsubscribeUrl}" style="color:#4a44b6">Відписатися від email-нагадувань</a></p></div>`;
   const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json','Idempotency-Key':`sift-reminder-${deliveryId}`},body:JSON.stringify({from,to:[row.email],subject,html,headers:{'List-Unsubscribe':`<${unsubscribe.toString()}>`,'List-Unsubscribe-Post':'List-Unsubscribe=One-Click'}})});
   if(!response.ok){const body=await response.text();throw new Error(`Resend HTTP ${response.status}: ${body.slice(0,220)}`)}
   return now;
@@ -81,7 +83,7 @@ export async function processEmailReminders(now=new Date()){
   await ensureEmailReminderDb();
   const values=config(),daysBefore=reminderDaysBefore(values.EMAIL_REMINDER_DAYS_BEFORE),today=kyivDate(now);
   const lastDate=new Date(Date.parse(`${today}T00:00:00.000Z`)+daysBefore*86_400_000).toISOString().slice(0,10);
-  const due=await env.DB.prepare(`SELECT w.id,w.user_id,w.review_at,s.title,u.email FROM watchlist w JOIN scans s ON s.id=w.scan_id JOIN users u ON u.id=w.user_id JOIN email_verification_status v ON v.user_id=u.id LEFT JOIN email_reminder_preferences p ON p.user_id=w.user_id WHERE w.review_at>=? AND w.review_at<=? AND w.status!='rejected' AND COALESCE(p.enabled,1)=1 ORDER BY w.review_at,w.updated_at LIMIT 100`).bind(today,lastDate).all<ReminderRow>();
+  const due=await env.DB.prepare(`SELECT w.id,w.user_id,w.review_at,s.title,u.email FROM watchlist w JOIN scans s ON s.id=w.scan_id JOIN users u ON u.id=w.user_id JOIN email_verification_status v ON v.user_id=u.id LEFT JOIN email_reminder_preferences p ON p.user_id=w.user_id WHERE w.review_at>=? AND w.review_at<=? AND w.status!='rejected' AND COALESCE(p.enabled,1)=1 ORDER BY CASE WHEN EXISTS(SELECT 1 FROM rewards r WHERE r.user_id=w.user_id AND r.reward_type='priority_alerts' AND r.status='available' AND (r.expires_at IS NULL OR r.expires_at>?)) THEN 0 ELSE 1 END,w.review_at,w.updated_at LIMIT 100`).bind(today,lastDate,new Date().toISOString()).all<ReminderRow>();
   const rows=due.results||[];
   if(!rows.length)return{due:0,sent:0,failed:0,skipped:0,email:'no_due_reminders'};
   const {apiKey,from,app}=deliveryConfig();

@@ -6,7 +6,7 @@ import {getEmailReminderPreferences,setEmailReminderPreferences} from '../../../
 async function authorize(req:Request){
   const user=await currentUser(req);
   if(!user)return{response:Response.json({error:'Увійдіть в акаунт'},{status:401})};
-  const access=await accessFor(user.id),denied=await guardFeature(user,'purchase_planner',{access,message:'Email-нагадування доступні у Sift Pro'});
+  const access=await accessFor(user.id),denied=await guardFeature(user,'purchase_planner',{access,message:'Email-нагадування доступні у B4Bill Pro'});
   if(denied)return{response:denied};
   return{user};
 }

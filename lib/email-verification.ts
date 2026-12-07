@@ -40,7 +40,7 @@ export async function sendVerificationEmail(user:{id:string;email:string}):Promi
   ]);
   const link=new URL('/verify-email',app);link.hash=`token=${encodeURIComponent(token)}`;
   try{
-    const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json','Idempotency-Key':`sift-verify-${tokenHash}`},body:JSON.stringify({from,to:[user.email],subject:'Підтвердіть email для Sift',html:`<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#11150f"><p style="font-size:12px;letter-spacing:2px;font-weight:bold">SIFT · БЕЗПЕКА АКАУНТА</p><h1 style="font-size:26px">Підтвердіть вашу адресу email</h1><p>Натисніть кнопку, щоб підтвердити адресу та відкрити платні можливості Sift. Посилання одноразове й діє 24 години.</p><p><a href="${link.toString()}" style="display:inline-block;background:#b7f55f;color:#11150f;text-decoration:none;padding:14px 18px;border-radius:8px;font-weight:bold">Підтвердити email</a></p><p style="font-size:12px;color:#697168">Якщо ви не створювали акаунт Sift, проігноруйте цей лист.</p></div>`})});
+    const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json','Idempotency-Key':`sift-verify-${tokenHash}`},body:JSON.stringify({from,to:[user.email],subject:'Підтвердіть email для B4Bill',html:`<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#11150f"><p style="font-size:12px;letter-spacing:2px;font-weight:bold">B4Bill · БЕЗПЕКА АКАУНТА</p><h1 style="font-size:26px">Підтвердіть вашу адресу email</h1><p>Натисніть кнопку, щоб підтвердити адресу та відкрити платні можливості B4Bill. Посилання одноразове й діє 24 години.</p><p><a href="${link.toString()}" style="display:inline-block;background:#b7f55f;color:#11150f;text-decoration:none;padding:14px 18px;border-radius:8px;font-weight:bold">Підтвердити email</a></p><p style="font-size:12px;color:#697168">Якщо ви не створювали акаунт B4Bill, проігноруйте цей лист.</p></div>`})});
     if(!response.ok)throw new Error(`Resend HTTP ${response.status}`);
     return{sent:true};
   }catch{
@@ -63,7 +63,7 @@ export async function consumeVerificationToken(token:unknown){
   ]);
   if((results[0]?.meta?.changes||0)!==1)return{ok:false,reason:'used' as const};
   const verified=await env.DB.prepare(`SELECT verified_at FROM email_verification_status WHERE user_id=?`).bind(row.user_id).first<{verified_at:string}>();
-  return verified?.verified_at?{ok:true as const}:{ok:false,reason:'invalid' as const};
+  return verified?.verified_at?{ok:true as const,userId:row.user_id}:{ok:false,reason:'invalid' as const};
 }
 
 export async function verificationStatus(userId:string){
